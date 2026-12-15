@@ -139,8 +139,8 @@ Backup guidance included:
 - [ ] Invoice amendment can add a test and creates its report order and expected sample
 - [ ] Removing a work-free line soft-deletes its order/sample and updates totals
 - [ ] Removing a collected/accepted sample line is blocked with a clear message
-- [ ] Amendment is blocked when the new total is below collected payments
-- [ ] Amendment writes an `invoice.amend` audit event
+- [ ] An operator cannot amend a total below collected payments; an administrator override records the excess as a negative refund payment and Paid equals the new total
+- [ ] Amendment writes an `invoice.amend` audit event (and `payment.refund` when a refund is recorded)
 - [ ] Paid invoice cancellation preserves history
 - [ ] No new referral commission entry or payout created
 - [ ] A4 and 80 mm invoice print checked

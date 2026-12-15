@@ -1,7 +1,7 @@
 # OmniMed Core architecture and local export design
 
 Last updated: 9 November 2026  
-Current product version: `0.34.2`  
+Current product version: `0.34.3`  
 Current schema: `28`
 
 ## 1. Status and scope
@@ -26,8 +26,9 @@ supported integration path is the local CSV export described in [LOCAL_CSV_EXPOR
    tenant; no CSV row may mix tenants.
 5. **Money uses integer paise and append-only correction flows.** Payments and cancellations are
    append-only. An invoice number/date is immutable, but a bill can be amended while its linked lab
-   work is still work-free; otherwise it is cancelled/re-issued or reversed. Amendments are audit-logged
-   and cannot reduce the total below payments already collected.
+   work is still work-free; otherwise it is cancelled/re-issued or reversed. Amendments are audit-logged.
+   A total below collected payments needs an administrator override, which appends a negative refund
+   payment for the excess so Paid, dues and collections match the new total.
 6. **Clinical history is not last-write-wins.** Issued reports are amended with reasons; conflicting
    clinical edits require controlled resolution.
 7. **Patient data is sensitive.** Secrets and patient data must not appear in logs, sync conflict

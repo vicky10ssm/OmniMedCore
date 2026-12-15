@@ -3,6 +3,29 @@
 All notable changes to OmniMed Core are recorded here. This project follows semantic versioning once
 production releases begin.
 
+## [0.34.3] - 2026-12-15
+
+### Fixed
+
+- An **administrator override** that amends an invoice below payments already collected (for example
+  a retrospective discount after reports are delivered) now records the excess as a **refund payment**
+  in the same transaction.
+  - `Paid` on the invoice, dues and collections now equal the new total instead of showing the old
+    collected amount.
+  - A red **Refund** entry appears in Payments received, using the mode of the last positive payment.
+  - The amendment dialog previews the refund amount before saving.
+  - Audit records `invoice.amend` (admin override marker plus refund amount) and `payment.refund`.
+- Operators remain blocked from amending a total below collected payments.
+
+### Verified
+
+- `npm run check`, terminal build, monitor build and Rust tests pass.
+
+### Database
+
+- No schema change. Schema remains **28**.
+- Refunds use a negative `payments.amount_paise` row; existing payment modes are unchanged.
+
 ## [0.34.2] - 2026-11-26
 
 ### Added

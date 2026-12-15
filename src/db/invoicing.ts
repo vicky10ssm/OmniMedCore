@@ -660,7 +660,8 @@ export async function amendInvoice(
     );
     const paid = paidRow?.paid ?? 0;
     let belowPaidOverride = false;
-    if (totals.total < paid) {
+    const refundPaise = paid > totals.total ? paid - totals.total : 0;
+    if (refundPaise > 0) {
       const [actorTenantClause, actorTenantParams] = tenantAnd();
       const actor = await db.get<{ role: string }>(
         `SELECT role FROM users WHERE id = ? AND deleted = 0 ${actorTenantClause}`,
@@ -673,8 +674,9 @@ export async function amendInvoice(
       }
       belowPaidOverride = true;
     }
+    const effectivePaid = paid - refundPaise;
     const status: InvoiceRow["status"] =
-      paid <= 0 ? "unpaid" : paid >= totals.total ? "paid" : "partial";
+      effectivePaid <= 0 ? "unpaid" : effectivePaid >= totals.total ? "paid" : "partial";
     const sampleRows = await db.all<{ id: string }>(
       `SELECT id FROM samples WHERE invoice_id = ? AND deleted = 0 ${tenantClause}`,
       [input.invoiceId, ...tenantParams]
@@ -705,17 +707,61 @@ export async function amendInvoice(
       ]
     );
 
+    const updatedInvoiceAudit = `${invoice.invoice_no}: total ${(
+      invoice.total_paise / 100
+    ).toFixed(2)} -> ${(totals.total / 100).toFixed(2)}; lines ${
+      currentItems.length
+    } -> ${input.lines.length}${
+      belowPaidOverride ? "; below collected payments (admin override)" : ""
+    }${refundPaise > 0 ? `; refund ₹${(refundPaise / 100).toFixed(2)} recorded` : ""}`;
+
+    let refundMode: PaymentMode = "cash";
+    if (refundPaise > 0) {
+      const lastPayment = await db.get<{ mode: PaymentMode }>(
+        `SELECT mode FROM payments
+         WHERE invoice_id = ? AND deleted = 0 AND amount_paise > 0 ${tenantClause}
+         ORDER BY paid_at DESC, created_at DESC LIMIT 1`,
+        [input.invoiceId, ...tenantParams]
+      );
+      refundMode = lastPayment?.mode ?? "cash";
+      await db.run(
+        `INSERT INTO payments (id, invoice_id, amount_paise, mode, paid_at, note, created_by,
+           created_at, updated_at, device_id, dirty, deleted, tenant_id)
+         VALUES (?,?,?,?,?,?,?,?,?,?,1,0,?)`,
+        [
+          uuid(),
+          input.invoiceId,
+          -refundPaise,
+          refundMode,
+          ts,
+          "Refund on amendment (excess collected after discount/correction)",
+          input.userId,
+          ts,
+          ts,
+          deviceId,
+          tenantId,
+        ]
+      );
+    }
+
     await writeAudit(db, {
       userId: input.userId,
       action: "invoice.amend",
       entity: "invoice",
       entityId: input.invoiceId,
-      detail: `${invoice.invoice_no}: total ${(invoice.total_paise / 100).toFixed(
-        2
-      )} -> ${(totals.total / 100).toFixed(2)}; lines ${currentItems.length} -> ${
-        input.lines.length
-      }${belowPaidOverride ? "; below collected payments (admin override)" : ""}`,
+      detail: updatedInvoiceAudit,
     });
+    if (refundPaise > 0) {
+      await writeAudit(db, {
+        userId: input.userId,
+        action: "payment.refund",
+        entity: "invoice",
+        entityId: input.invoiceId,
+        detail: `${invoice.invoice_no} · ${refundMode} · ₹${(refundPaise / 100).toFixed(
+          2
+        )} refund on amendment (admin override)`,
+      });
+    }
 
     return { total: totals.total };
   });

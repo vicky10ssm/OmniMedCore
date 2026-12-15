@@ -627,7 +627,13 @@ export default function InvoiceView() {
               ? invoice.status === "cancelled"
                 ? "—"
                 : "Credit"
-              : payments.map((p) => `${p.mode} ${formatINR(p.amount_paise)}`).join(", ")}
+              : payments
+                  .map((p) =>
+                    p.amount_paise < 0
+                      ? `refund (${p.mode}) ${formatINR(-p.amount_paise)}`
+                      : `${p.mode} ${formatINR(p.amount_paise)}`
+                  )
+                  .join(", ")}
           </p>
           <div className="text-right">
             <p className="mb-8">For {lab.lab_name || "Diagnostic Centre"}</p>
@@ -643,9 +649,18 @@ export default function InvoiceView() {
             {payments.map((p) => (
               <li key={p.id} className="flex items-center justify-between py-2">
                 <span className="capitalize text-slate-600">
-                  {p.mode} · {formatDateTime(p.paid_at)}
+                  {p.amount_paise < 0 ? `Refund · ${p.mode}` : p.mode} ·{" "}
+                  {formatDateTime(p.paid_at)}
                 </span>
-                <span className="num font-medium">{formatINR(p.amount_paise)}</span>
+                <span
+                  className={`num font-medium ${
+                    p.amount_paise < 0 ? "text-rose-600" : ""
+                  }`}
+                >
+                  {p.amount_paise < 0
+                    ? `− ${formatINR(-p.amount_paise)}`
+                    : formatINR(p.amount_paise)}
+                </span>
               </li>
             ))}
           </ul>
@@ -874,7 +889,9 @@ export default function InvoiceView() {
           {amendBelowPaid && (
             <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
               {isAdmin
-                ? "Administrator override: the new total is below payments already collected. Save only after arranging the refund/credit."
+                ? `Administrator override: the new total is below payments already collected. Saving records a refund of ${formatINR(
+                    paid - amendTotals.total
+                  )}, so Paid becomes ${formatINR(amendTotals.total)}. Pay out the refund to the patient.`
                 : "The new total is below payments already collected. Ask an administrator to amend this bill, or refund/cancel and reissue it."}
             </p>
           )}
