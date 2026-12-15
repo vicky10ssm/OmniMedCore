@@ -241,6 +241,11 @@ Run after the automated gate passes.
 13. Create an invoice with one pathology and one X-ray test; complete the pathology result, release and
     print it before the X-ray result exists.
 14. As an operator, amend an invoice under the work-free rules and confirm the change saves.
+15. On a fully paid invoice, apply a retrospective discount as an administrator so the new total is
+    below the amount collected. Confirm the warning shows the refund amount, Save records a red
+    **Refund** entry in Payments received, Paid equals the new total, and audit shows both
+    `invoice.amend` (admin override) and `payment.refund`. Confirm an operator cannot save the same
+    amendment.
 
 ### 5.4 Backup verification
 

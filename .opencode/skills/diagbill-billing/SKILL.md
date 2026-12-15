@@ -34,13 +34,17 @@ Use this skill for financial behavior. Preserve the existing accounting invarian
   pathology/X-ray report order with the same clinical `report_date`; the actual `reported_at` release
   timestamp stays real. See `.opencode/skills/diagbill-backdating/SKILL.md`.
 - Payments, cancellations and issued-report revisions remain append-only.
+- A refund is recorded as a **negative payment row** (same allowed mode as the original payment, never
+  a new mode). Never edit or delete an existing payment row.
 - The Invoices list filters by test/package category as well as status, period and search. Category is
   derived from direct test lines and package component tests; mixed bills appear under each category.
 - A bill may be **amended** by an **operator or administrator** only while its linked lab work is
   work-free: pending orders with no entered results and expected samples that have not been collected. Editing quantities, rates, discounts,
   doctor, notes or adding tests is allowed; removing a line is not. A new total below payments
-  already collected requires an **administrator override**; it is audit-logged as an admin override.
-  Audit every amendment as `invoice.amend`.
+  already collected requires an **administrator override**; the excess is recorded as a negative
+  `payments` row in the same transaction (mode of the last positive payment), so Paid, dues and
+  collections match the new total. Audit `invoice.amend` with the admin override marker and
+  `payment.refund` for the reversal. The clinic pays the actual cash/UPI refund outside the app.
 - When linked work exists or a refund/reissue is required, use cancellation plus re-issue.
 - Partial payments create dues; later collections are additional payment records, not edits that erase history.
 - Invoice numbers come from tenant-aware blocks so offline terminals cannot collide. The existing block size is 1000 and the optional device code is part of the configured format.
@@ -81,7 +85,9 @@ Use this skill for financial behavior. Preserve the existing accounting invarian
 - Amend a work-free invoice (rate, discount, doctor, notes, add a test) and confirm totals, report
   orders/samples and audit event
 - Attempt to remove a line with a collected sample or entered result and confirm it is blocked
-- Attempt to reduce an amended total below collected payments and confirm it is blocked
+- Attempt to reduce an amended total below collected payments as an operator and confirm it is blocked;
+  as an administrator confirm the override saves, records a negative refund payment, and Paid equals
+  the new total
 - Expense entry reflected correctly in dashboard/profit without changing sales revenue
 - CSV export checked for encoding and spreadsheet-formula safety
 - A4 and thermal print preview checked for correct totals

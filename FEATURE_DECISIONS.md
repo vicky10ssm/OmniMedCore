@@ -792,6 +792,20 @@ The second deployment exists. `npm run build` makes the terminal (editing) app; 
 - Pre-printed letterhead margins still apply to every page.
 - No schema change.
 
+## Refund recorded on administrator discount override - built
+
+- When an administrator amends an invoice to a total below payments already collected (for example a
+  retrospective discount after reports are delivered), the excess is recorded as a **negative,
+  append-only payment row** for the difference, using the mode of the last positive payment.
+- The amendment and the refund are written in one transaction and audit-logged as `invoice.amend` and
+  `payment.refund`.
+- `Paid` on the invoice, dues and collections now equal the new total instead of showing the old
+  collected amount; the payments list shows a red **Refund** entry.
+- Operators remain blocked when the new total is below collected payments.
+- The actual cash/UPI refund is still paid out by the clinic; the app records the ledger entry and
+  audit trail. The payment row can never be edited or deleted.
+- No schema change.
+
 ## Operator amendments, Mantoux and independent pathology/X-ray results - built
 
 - Operators and administrators can amend invoices under the existing work-free rules.
