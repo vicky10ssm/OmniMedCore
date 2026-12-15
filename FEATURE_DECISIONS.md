@@ -804,7 +804,9 @@ The second deployment exists. `npm run build` makes the terminal (editing) app; 
 - Operators remain blocked when the new total is below collected payments.
 - The actual cash/UPI refund is still paid out by the clinic; the app records the ledger entry and
   audit trail. The payment row can never be edited or deleted.
-- No schema change.
+- Schema 29 restores `report_orders.report_date` (the original migration 26 was overwritten by a
+  later referral migration). The migration is tolerant so databases that already have the column
+  are unaffected.
 
 ## Operator amendments, Mantoux and independent pathology/X-ray results - built
 

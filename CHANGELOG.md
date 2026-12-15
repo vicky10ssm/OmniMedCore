@@ -16,6 +16,9 @@ production releases begin.
   - The amendment dialog previews the refund amount before saving.
   - Audit records `invoice.amend` (admin override marker plus refund amount) and `payment.refund`.
 - Operators remain blocked from amending a total below collected payments.
+- Restored the missing `report_orders.report_date` migration (schema 29). Migration 26 had been
+  overwritten by a later referral migration, so fresh installations failed when saving an invoice.
+  Existing databases that already have the column are unaffected.
 
 ### Verified
 
@@ -23,8 +26,11 @@ production releases begin.
 
 ### Database
 
-- No schema change. Schema remains **28**.
-- Refunds use a negative `payments.amount_paise` row; existing payment modes are unchanged.
+- Schema **29** adds the missing `report_orders.report_date` migration (migration 26 had been
+  overwritten by a later referral migration, leaving fresh databases without the column).
+  The migration is tolerant: upgraded databases that already have the column skip the duplicate.
+- Refunds use a negative `payments.amount_paise` row; existing payment modes are unchanged and no new
+  payment column was added.
 
 ## [0.34.2] - 2026-11-26
 
