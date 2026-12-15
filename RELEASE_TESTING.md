@@ -119,9 +119,10 @@ It runs migrations against synthetic databases in `sql.js` and verifies:
 | No semicolons inside SQL comments | The statement splitter cannot cut SQL at the wrong point |
 | Tolerant migration applies every statement | One failing `ALTER` does not silently skip later statements |
 | Migration 25 pathologist seed | Legacy settings become catalogue rows exactly once |
-| Migration 26 report date | Existing databases gain the nullable `report_orders.report_date` column |
+| Migration 26 report date | Historically added `report_orders.report_date`; it was overwritten and is restored by migration 29 |
 | Migration 27 referral source | Historical migration retained; schema 28 reverts the invoice columns |
 | Migration 28 doctor type | Doctors gain `type`; legacy invoices lose the unused referral columns |
+| Migration 29 restored report date | Fresh databases gain `report_orders.report_date`; upgraded databases keep the existing column |
 | Migration 21 GST reset | Historical GST corrections remain deterministic |
 
 The harness also checks that fresh databases have the expected starter test catalogue and that tenant

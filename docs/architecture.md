@@ -2,7 +2,7 @@
 
 Last updated: 9 November 2026  
 Current product version: `0.34.3`  
-Current schema: `28`
+Current schema: `29`
 
 ## 1. Status and scope
 

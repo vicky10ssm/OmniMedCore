@@ -2,7 +2,7 @@
 
 Last updated: 20 November 2026  
 Product version: `0.34.3`  
-Database schema: `28`
+Database schema: `29`
 
 **OmniMed Core** is the umbrella product name. The internal package/browser storage keys retain the
 historical `diagbill` identifier; this does not affect buyer branding.

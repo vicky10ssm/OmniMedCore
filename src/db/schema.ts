@@ -2017,6 +2017,14 @@ export const MIGRATIONS: Migration[] = [
       ALTER TABLE invoices DROP COLUMN referral_name;
     `,
   },
+  {
+    version: 29,
+    name: "restore report_date after overwritten migration",
+    tolerant: true,
+    sql: `
+      ALTER TABLE report_orders ADD COLUMN report_date INTEGER;
+    `,
+  },
 ];
 
 /** First-boot seed data: lab settings, admin user, expense categories, sample catalog. */

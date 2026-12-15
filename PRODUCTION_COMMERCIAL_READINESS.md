@@ -2,7 +2,7 @@
 
 Last updated: 10 November 2026
 Product version: `0.34.3`
-Database schema: `28`
+Database schema: `29`
 Current stage: supervised pilot / pre-production
 
 This is the single high-level status document for “what is done” and “what is still pending” from a
