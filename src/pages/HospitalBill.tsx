@@ -168,34 +168,62 @@ export default function HospitalBill({
 
   const addService = async (e: FormEvent) => {
     e.preventDefault();
-    if (!user) return;
-    if (!serviceForm.name.trim()) return setError("Service name is required");
+    if (!user || readOnly) return;
+    const name = serviceForm.name.trim();
+    const code = serviceForm.code.trim().toUpperCase();
+    const category = serviceForm.category.trim() || "Room";
+    const sac = serviceForm.sac.trim();
+    if (!name) return setError("Service name is required");
     const price = Number(serviceForm.price || 0);
     if (!Number.isFinite(price) || price < 0) return setError("Invalid service price");
     setBusy(true);
     setError("");
     try {
       const db = await getDb();
+      const [tenantClause, tenantParams] = tenantAnd();
+      if (code) {
+        const duplicate = await db.get<{ id: string }>(
+          `SELECT id FROM hospital_services
+           WHERE deleted = 0 AND upper(trim(code)) = ? ${tenantClause}`,
+          [code, ...tenantParams]
+        );
+        if (duplicate) {
+          setError("A service with this code already exists");
+          return;
+        }
+      }
       const ts = now();
-      await db.run(
-        `INSERT INTO hospital_services
-           (id, code, name, category, price_paise, gst_rate_bp, sac_code, is_active,
-            created_at, updated_at, device_id, dirty, deleted, tenant_id)
-         VALUES (?,?,?,?,?,?,?,1,?,?,?,1,0,?)`,
-        [
-          uuid(),
-          serviceForm.code.trim().toUpperCase(),
-          serviceForm.name.trim(),
-          serviceForm.category,
-          Math.round(price * 100),
-          Math.round(Number(serviceForm.gst || 0) * 100),
-          serviceForm.sac.trim(),
-          ts,
-          ts,
-          getDeviceId(),
-          getCurrentTenantId(),
-        ]
-      );
+      const id = uuid();
+      await db.tx(async () => {
+        await db.run(
+          `INSERT INTO hospital_services
+             (id, code, name, category, price_paise, gst_rate_bp, sac_code, is_active,
+              created_at, updated_at, device_id, dirty, deleted, tenant_id)
+           VALUES (?,?,?,?,?,?,?,1,?,?,?,1,0,?)`,
+          [
+            id,
+            code,
+            name,
+            category,
+            Math.round(price * 100),
+            Math.round(Number(serviceForm.gst || 0) * 100),
+            sac,
+            ts,
+            ts,
+            getDeviceId(),
+            getCurrentTenantId(),
+          ]
+        );
+        await writeAudit(db, {
+          userId: user.id,
+          action: "hospital.service.create",
+          entity: "hospital_service",
+          entityId: id,
+          detail: `${name}${code ? ` (${code})` : ""} · ${category} · ₹${price.toFixed(
+            2
+          )} · GST ${Number(serviceForm.gst || 0)}% · SAC ${sac || "—"}`,
+        });
+      });
       setNewServiceOpen(false);
       setServiceForm({ code: "", name: "", category: "Room", price: "", gst: "0", sac: "9993" });
       await load();
@@ -279,7 +307,7 @@ export default function HospitalBill({
           </div>
         )}
 
-        {newServiceOpen && (
+        {newServiceOpen && !readOnly && (
           <form onSubmit={addService} className="no-print grid gap-3 rounded-lg border border-slate-200 p-3 sm:grid-cols-2">
             <Labeled label="Service name *"><TextInput value={serviceForm.name} onChange={(e) => setServiceForm({ ...serviceForm, name: e.target.value })} autoFocus /></Labeled>
             <Labeled label="Category"><TextInput value={serviceForm.category} onChange={(e) => setServiceForm({ ...serviceForm, category: e.target.value })} placeholder="Room / Nursing / Procedure" /></Labeled>

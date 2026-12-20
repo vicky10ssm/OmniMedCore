@@ -50,6 +50,13 @@ const NAV: NavItem[] = [
     section: "Hospital",
     moduleId: "admissions",
   },
+  {
+    to: "/hospital-services",
+    label: "Hospital Services",
+    icon: "receipt",
+    section: "Hospital",
+    moduleId: "admissions",
+  },
   { to: "/samples", label: "Samples", icon: "alert", section: "Diagnostics", moduleId: "samples" },
   { to: "/bench", label: "Bench", icon: "check", moduleId: "reports" },
   { to: "/reports", label: "Reports", icon: "flask", moduleId: "reports" },

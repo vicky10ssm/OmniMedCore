@@ -12,10 +12,11 @@ not a full HIS or chain-pharmacy ERP.
 ## Read first
 
 - `../../../src/pages/Admissions.tsx`
+- `../../../src/pages/HospitalServices.tsx`
 - `../../../src/pages/HospitalBill.tsx`
 - `../../../src/pages/Pharmacy.tsx`
 - `../../../src/db/types.ts`
-- `../../../src/db/schema.ts` (current schema 25)
+- `../../../src/db/schema.ts` (current schema 29)
 - `../../../src/app/modules.ts`
 - `../../../src/app/brand.ts`
 - `../../../src/db/demoSeed.ts`
@@ -36,6 +37,14 @@ not a full HIS or chain-pharmacy ERP.
 - Read-only monitor hides write controls.
 - Generic IPD service billing: tenant-defined room/nursing/procedure/consultation/consumable catalogue,
   admission charges with quantity/GST, part payments, computed balance, audit and A4 bill print.
+- **Hospital Services** page (`/hospital-services`, `moduleId: admissions`) under the Hospital section:
+  search/category/status filters, add/edit, deactivate/reactivate. Both operators and administrators
+  can manage services; read-only monitor/licence-grace hides writes.
+- Service codes must be unique when entered (case-insensitive, tenant-scoped). Deactivation hides the
+  service from new charges; existing charges keep their description/price snapshot. Audit
+  `hospital.service.create/update/deactivate/reactivate`.
+- The bill's inline **New service** shortcut remains for both roles and writes the same table,
+  validation, duplicate check and audit. `hospital_services` needs no schema change for catalogue use.
 
 Do not imply package/day-wise auto charges, advances/deposit ledger, insurance/TPA/cashless claims,
 bed board/transfers, nursing notes, medication charts, doctor orders, OT or full medical records. Those
