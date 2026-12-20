@@ -3,6 +3,34 @@
 All notable changes to OmniMed Core are recorded here. This project follows semantic versioning once
 production releases begin.
 
+## [0.35.0] - 2026-12-20
+
+### Added
+
+- **Hospital Services** page under the Hospital section (next to Admissions), gated by the existing
+  Admissions module/licence.
+  - Lists tenant hospital services with code, name, category, price, GST %, SAC and active status.
+  - Search, category filter and status filter.
+  - Add, edit, deactivate and reactivate services.
+  - **Both operators and administrators** can manage the catalogue; read-only monitor and
+    licence-grace mode hide write controls.
+  - Duplicate service codes are rejected; categories suggest Room, Nursing, Procedure, Consultation
+    and Consumable while allowing custom values.
+  - Deactivating a service hides it from new charges; existing posted charges keep their recorded
+    description and price.
+  - Audit events: `hospital.service.create`, `hospital.service.update`,
+    `hospital.service.deactivate`, `hospital.service.reactivate`.
+- The admission bill keeps its inline **New service** shortcut for both roles, now with the same
+  duplicate-code check and audit event.
+
+### Verified
+
+- `npm run check`, terminal build, monitor build and Rust tests pass.
+
+### Database
+
+- No schema change. Schema remains **29**; `hospital_services` already had the required columns.
+
 ## [0.34.3] - 2026-12-15
 
 ### Fixed

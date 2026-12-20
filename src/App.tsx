@@ -32,6 +32,7 @@ import Expenses from "./pages/Expenses";
 import Reports from "./pages/Reports";
 import Samples from "./pages/Samples";
 import Admissions from "./pages/Admissions";
+import HospitalServices from "./pages/HospitalServices";
 import Pharmacy from "./pages/Pharmacy";
 import Compliance from "./pages/Compliance";
 import Settings from "./pages/Settings";
@@ -184,6 +185,15 @@ const sharedRoutes = [
     element={
       <ModuleGate moduleId="admissions">
         <Admissions />
+      </ModuleGate>
+    }
+  />,
+  <Route
+    key="hospital-services"
+    path="/hospital-services"
+    element={
+      <ModuleGate moduleId="admissions">
+        <HospitalServices />
       </ModuleGate>
     }
   />,

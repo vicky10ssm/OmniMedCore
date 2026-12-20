@@ -792,6 +792,24 @@ The second deployment exists. `npm run build` makes the terminal (editing) app; 
 - Pre-printed letterhead margins still apply to every page.
 - No schema change.
 
+## Hospital Services catalogue page - built
+
+- New **Hospital Services** page in the Hospital section (nav + route `/hospital-services`), available
+  wherever `admissions` is licensed/enabled.
+- Lists tenant hospital services with code, name, category, price, GST %, SAC, active status,
+  search, category and status filters.
+- **Both operators and administrators** can add, edit, deactivate and reactivate services; read-only
+  monitor/licence-grace mode hides write controls.
+- Duplicate service codes are rejected when a code is entered. Categories offer Room, Nursing,
+  Procedure, Consultation, Consumable plus custom values.
+- Deactivation only hides a service from new charges; posted charges keep their recorded description
+  and price, so no historical bill changes.
+- Audit events: `hospital.service.create`, `hospital.service.update`,
+  `hospital.service.deactivate`, `hospital.service.reactivate`.
+- The hospital bill keeps its inline **New service** shortcut for both roles, writing through the
+  same validation, duplicate-code check and `hospital.service.create` audit.
+- No schema change (`hospital_services` already had the required columns).
+
 ## Refund recorded on administrator discount override - built
 
 - When an administrator amends an invoice to a total below payments already collected (for example a

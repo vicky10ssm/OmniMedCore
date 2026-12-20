@@ -248,6 +248,13 @@ Run after the automated gate passes.
     `invoice.amend` (admin override) and `payment.refund`. Confirm an operator cannot save the same
     amendment.
 
+16. Open **Hospital Services** under Hospital as an operator and as an administrator: add a service,
+    edit its price/GST/SAC, reject a duplicate code, deactivate it and confirm it disappears from the
+    admission bill's service dropdown, then reactivate it. Confirm audit events
+    `hospital.service.create/update/deactivate/reactivate`, and that existing posted charges keep
+    their recorded description and price. Confirm read-only monitor shows the list without write
+    controls.
+
 ### 5.4 Backup verification
 
 1. Confirm the new `pre-upgrade-*.db` file exists in the backup folder after a version-changing launch.

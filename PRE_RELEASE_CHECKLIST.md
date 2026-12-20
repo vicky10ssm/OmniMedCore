@@ -275,6 +275,7 @@ Record accession/sample IDs for both blocked and allowed disposal cases.
 - [ ] Diagnostics pending/completed counts, sample status and average TAT agree with reports/samples
 - [ ] Expenses by category/module/vendor agree with the expenses register; shared tags are not split
 - [ ] Pharmacy sales, payment mix, stock value, low-stock and 90-day expiry alerts agree with inventory
+- [ ] Hospital Services page lists/creates/edits/deactivates services for both operator and admin; duplicate codes rejected; audit events written
 - [ ] Hospital active admissions, period admissions/discharges, charges/payments and outstanding agree
 - [ ] CSV downloads one daily row per date and is formula-injection guarded
 - [ ] Print prints only the active tab with range/tab/export controls hidden

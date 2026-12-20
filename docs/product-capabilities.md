@@ -101,7 +101,7 @@ Status meanings: **Ready**, **Pilot**, **Partial**, **Not available**, **Externa
 | Cancel admission | Ready | Admin-only cancellation with audit event |
 | Admission clinical record | Pilot | Basic admission/discharge fields, not a full hospital EHR |
 | Generic IPD service billing | Pilot | Admission service sheet with room/nursing/procedure/consultation items, quantity, GST, payments, balance and A4 print |
-| Hospital service catalogue | Ready | Tenant-defined service name/category/price/GST/SAC; usable only in Hospital/licensed editions |
+| Hospital service catalogue | Ready | Dedicated **Hospital Services** page under Hospital plus inline **New service** on the admission bill; tenant-defined code/name/category/price/GST/SAC; operators and administrators can add, edit and deactivate; deactivated services stay hidden from new charges; audit-logged; usable only in Hospital-licensed editions |
 | Bed/ward management | Not available | Ward/bed are free-text fields; no bed board, occupancy planning or transfers |
 | Nursing notes, medication chart, orders | Not available | Not a hospital information system |
 | Package/day-wise auto charges, advances | Not available | Charges are added manually; no package engine, deposit/advance ledger or automatic daily posting |

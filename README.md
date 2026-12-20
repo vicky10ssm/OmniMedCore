@@ -18,7 +18,7 @@ tenant-scoped configuration.
 | --- | --- |
 | Diagnostics | Patients, billing, invoices, dues, samples, reports, tests/packages, doctors, expenses, compliance |
 | Pharmacy | Patients, pharmacy, expenses, compliance |
-| Hospital | Patients, admissions with generic IPD service billing, expenses, compliance |
+| Hospital | Patients, admissions, Hospital Services catalogue, generic IPD service billing, expenses, compliance |
 | Complete | All current modules |
 | Custom | Vendor-approved module subset |
 
@@ -54,7 +54,7 @@ Expenses profitability card.
   using administrator-uploaded radiologist signatures selected by the operator
 - Sample accession, collection, receipt, acceptance/rejection and disposal
 - Disposal is blocked until every linked test has complete entered results
-- Hospital admissions, ward/bed, discharge summary and generic IPD service charges/payments/printing
+- Hospital admissions, ward/bed, discharge summary, Hospital Services catalogue and generic IPD service charges/payments/printing
 - Pharmacy medicine, batch/expiry stock, receipt, dispensing, GST receipt and cancellation
 - Expenses with multi-module attribution (Pathology, X-ray, Pharmacy, Hospital, General/shared), audit evidence and a read-only monitoring build
 - Administrator dashboard with live local Overview, Billing, Diagnostics, Expenses, Pharmacy and Hospital views, preset 1/7/30/90-day and custom date ranges, dependency-free charts, CSV export and print
