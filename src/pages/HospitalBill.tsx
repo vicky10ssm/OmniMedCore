@@ -104,8 +104,7 @@ export default function HospitalBill({
     return { subtotal, cgst, sgst, total, paid, balance: total - paid };
   }, [charges, payments]);
 
-  const addCharge = async () => {
-    if (!user || readOnly) return;
+  const addCharge = async () => {    if (!user || readOnly) return;
     const service = services.find((s) => s.id === serviceId);
     if (!service) return setError("Select a hospital service");
     const quantity = Math.max(1, Math.floor(Number(qty) || 0));
@@ -280,31 +279,41 @@ export default function HospitalBill({
     }
   };
 
+  const selectedService = services.find((s) => s.id === serviceId);
+
   return (
     <Modal open title={`Hospital bill — ${admission.admission_no}`} onClose={onClose} wide>
       <div className="space-y-4">
         {!readOnly && (
-          <div className="no-print grid gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-[1fr_100px_auto]">
-            <Labeled label="Add hospital service">
-              <Select value={serviceId} onChange={(e) => setServiceId(e.target.value)}>
-                <option value="">Select service…</option>
-                {services.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.category} · {s.name} · {formatINR(s.price_paise)}
-                  </option>
-                ))}
-              </Select>
-            </Labeled>
-            <Labeled label="Qty">
-              <TextInput value={qty} onChange={(e) => setQty(e.target.value)} inputMode="numeric" />
-            </Labeled>
-            <div className="flex items-end gap-2">
-              <Btn variant="primary" onClick={() => void addCharge()} disabled={busy || !serviceId}>
-                Add charge
-              </Btn>
-              <Btn variant="ghost" onClick={() => setNewServiceOpen(true)}>New service</Btn>
+          <>
+            <div className="no-print grid gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-[1fr_100px_auto]">
+              <Labeled label="Add hospital service">
+                <Select value={serviceId} onChange={(e) => setServiceId(e.target.value)}>
+                  <option value="">Select service…</option>
+                  {services.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.category} · {s.name} · {formatINR(s.price_paise)}
+                    </option>
+                  ))}
+                </Select>
+              </Labeled>
+              <Labeled label="Qty">
+                <TextInput value={qty} onChange={(e) => setQty(e.target.value)} inputMode="numeric" />
+              </Labeled>
+              <div className="flex items-end gap-2">
+                <Btn variant="primary" onClick={() => void addCharge()} disabled={busy || !serviceId}>
+                  Add charge
+                </Btn>
+                <Btn variant="ghost" onClick={() => setNewServiceOpen(true)}>New service</Btn>
+              </div>
             </div>
-          </div>
+            {selectedService && selectedService.price_paise === 0 && (
+              <p className="no-print rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                <b>{selectedService.name}</b> has a ₹0.00 price. Edit it in <b>Hospital Services</b> to
+                set the price before charging the patient.
+              </p>
+            )}
+          </>
         )}
 
         {newServiceOpen && !readOnly && (

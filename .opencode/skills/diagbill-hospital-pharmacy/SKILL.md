@@ -17,6 +17,7 @@ not a full HIS or chain-pharmacy ERP.
 - `../../../src/pages/Pharmacy.tsx`
 - `../../../src/db/types.ts`
 - `../../../src/db/schema.ts` (current schema 29)
+- `../../../src/db/starterHospitalServices.ts`
 - `../../../src/app/modules.ts`
 - `../../../src/app/brand.ts`
 - `../../../src/db/demoSeed.ts`
@@ -45,6 +46,13 @@ not a full HIS or chain-pharmacy ERP.
   `hospital.service.create/update/deactivate/reactivate`.
 - The bill's inline **New service** shortcut remains for both roles and writes the same table,
   validation, duplicate check and audit. `hospital_services` needs no schema change for catalogue use.
+- **Starter services:** `src/db/starterHospitalServices.ts` seeds 47 common services per tenant at boot
+  (Room 9, Nursing 4, Consultation 7, Procedure 17, Consumable 8, Other 2) with stable seed ids,
+  price ₹0, GST 0% and SAC 9993. Seeding matches by seed id, code or case-insensitive name (including
+  soft-deleted rows), is additive/idempotent and never overwrites, resurrects or duplicates custom or
+  demo rows. Both `src/db/index.ts` and `src/db/tauriSqlSource.ts` must call the seeder on startup.
+  The page shows an amber ₹0 notice and the bill warns when a ₹0 service is selected; prices are
+  intentionally left for the centre to edit before billing.
 
 Do not imply package/day-wise auto charges, advances/deposit ledger, insurance/TPA/cashless claims,
 bed board/transfers, nursing notes, medication charts, doctor orders, OT or full medical records. Those

@@ -520,7 +520,21 @@ async function seedHospitalPharmacy(
       ["demo-service-04", "PROC", "Minor procedure", "Procedure", 250000, 0],
       ["demo-service-05", "CONS", "Specialist consultation", "Consultation", 80000, 0],
     ] as const;
+    const demoServiceIds: Record<string, string> = {};
     for (const s of hospitalServices) {
+      // The starter catalogue now seeds these names on boot; reuse the existing
+      // service instead of creating a duplicate demo row.
+      const existing = await db.get<{ id: string }>(
+        `SELECT id FROM hospital_services
+         WHERE tenant_id = ? AND deleted = 0
+           AND (lower(name) = ? OR (code <> '' AND lower(code) = ?))
+         LIMIT 1`,
+        [TENANT, s[2].toLowerCase(), s[1].toLowerCase()]
+      );
+      if (existing) {
+        demoServiceIds[s[0]] = existing.id;
+        continue;
+      }
       await db.run(
         `INSERT OR IGNORE INTO hospital_services
            (id, code, name, category, price_paise, gst_rate_bp, sac_code, is_active,
@@ -528,6 +542,7 @@ async function seedHospitalPharmacy(
          VALUES (?,?,?,?,?,?,'9993',1,?,?,?,1,0,?)`,
         [s[0], s[1], s[2], s[3], s[4], s[5], ts, ts, getDeviceId(), TENANT]
       );
+      demoServiceIds[s[0]] = s[0];
     }
     const hospitalCharges = [
       ["demo-charge-01", "demo-adm-01", "demo-patient-01", "demo-service-01", "General Ward bed charge", 2, 150000],
@@ -545,7 +560,7 @@ async function seedHospitalPharmacy(
             gst_rate_bp, amount_paise, taxable_paise, cgst_paise, sgst_paise, charged_at,
             created_by, created_at, updated_at, device_id, dirty, deleted, tenant_id)
          VALUES (?,?,?,?,?,?,?,0,?,?,0,0,?,?,?,?,?,1,0,?)`,
-        [c[0], c[1], c[2], c[3], c[4], c[5], c[6], amount, amount, ts - 86400000, user.id, ts, ts, getDeviceId(), TENANT]
+        [c[0], c[1], c[2], demoServiceIds[c[3]] ?? c[3], c[4], c[5], c[6], amount, amount, ts - 86400000, user.id, ts, ts, getDeviceId(), TENANT]
       );
     }
     await db.run(

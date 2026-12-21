@@ -1,7 +1,7 @@
 # OmniMed Core buyer documentation
 
 Last updated: 20 November 2026  
-Product version: `0.35.0`  
+Product version: `0.36.0`  
 Database schema: `29`
 
 **OmniMed Core** is the umbrella product name. The internal package/browser storage keys retain the

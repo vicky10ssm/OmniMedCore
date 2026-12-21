@@ -254,6 +254,11 @@ Run after the automated gate passes.
     `hospital.service.create/update/deactivate/reactivate`, and that existing posted charges keep
     their recorded description and price. Confirm read-only monitor shows the list without write
     controls.
+17. Fresh install: confirm **Hospital Services** already lists 47 starter services across Room,
+    Nursing, Consultation, Procedure, Consumable and Other. Confirm the amber ₹0 notice appears, a
+    ₹0 service shows the bill warning, editing a starter price persists after restart, and restarting
+    the app does not duplicate services. On an existing install, confirm 47 starter services are added
+    once without touching locally edited or deleted services.
 
 ### 5.4 Backup verification
 

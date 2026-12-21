@@ -127,6 +127,7 @@ export default function HospitalServices() {
     () => ({
       total: rows.length,
       active: rows.filter((r) => r.is_active === 1).length,
+      unpriced: rows.filter((r) => r.is_active === 1 && r.price_paise === 0).length,
     }),
     [rows]
   );
@@ -315,6 +316,14 @@ export default function HospitalServices() {
       />
 
       <ErrorNote message={error} />
+
+      {loaded && counts.unpriced > 0 && (
+        <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+          <b>{counts.unpriced}</b> active service{counts.unpriced === 1 ? "" : "s"} still have a
+          ₹0.00 price. Starter services are pre-loaded at ₹0 — click <b>Edit</b> to set your
+          centre&apos;s price, GST and SAC before billing.
+        </p>
+      )}
 
       <Card>
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 p-3">
