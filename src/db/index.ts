@@ -25,6 +25,7 @@ import {
 import { ensureStarterSections } from "./starterSections";
 import { ensureStarterPackages } from "./starterPackages";
 import { ensureStarterReferences } from "./starterReferences";
+import { ensureStarterHospitalServices } from "./starterHospitalServices";
 import { isTauriRuntime } from "./tauriStorage";
 import { TauriSqlSource } from "./tauriSqlSource";
 import {
@@ -184,6 +185,7 @@ class SqlJsSource implements DataSource {
     await ensureStarterReferences(src);
     await ensureReferenceLimits(src);
     await ensureStarterPackages(src);
+    await ensureStarterHospitalServices(src);
     src.persist();
     return src;
   }

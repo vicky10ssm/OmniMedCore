@@ -1,7 +1,7 @@
 # OmniMed Core architecture and local export design
 
 Last updated: 9 November 2026  
-Current product version: `0.35.0`  
+Current product version: `0.36.0`  
 Current schema: `29`
 
 ## 1. Status and scope
@@ -135,7 +135,8 @@ OmniMed Core is a multi-vertical product; a tenant enables only the modules it o
 - Hospital: inpatient admission, ward/bed, treating doctor, discharge diagnosis/summary, a dedicated
   **Hospital Services** catalogue page (code, name, category, price, GST, SAC, active status;
   operators and administrators can add, edit and deactivate) plus the inline service shortcut,
-  IPD service charges, payments/balance and bill print.
+  47 starter services seeded additively per tenant at ₹0 (editable locally), IPD service charges,
+  payments/balance and bill print.
 - Pharmacy: medicine master, batch/expiry inventory, stock receipt, dispensing, GST receipt and
   transactional stock deduction.
 - Compliance: sample/report/consent evidence, audit page, offline ABDM draft.

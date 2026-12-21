@@ -17,6 +17,7 @@ import {
 import { ensureStarterSections } from "./starterSections";
 import { ensureStarterPackages } from "./starterPackages";
 import { ensureStarterReferences } from "./starterReferences";
+import { ensureStarterHospitalServices } from "./starterHospitalServices";
 import { backupDatabase, databaseInfo } from "./tauriStorage";
 import type { DataSource } from "./index";
 
@@ -129,6 +130,7 @@ export class TauriSqlSource implements DataSource {
     await ensureStarterReferences(source);
     await ensureReferenceLimits(source);
     await ensureStarterPackages(source);
+    await ensureStarterHospitalServices(source);
     return source;
   }
 

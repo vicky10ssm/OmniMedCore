@@ -1,7 +1,7 @@
 # Production and commercial readiness status
 
 Last updated: 10 November 2026
-Product version: `0.35.0`
+Product version: `0.36.0`
 Database schema: `29`
 Current stage: supervised pilot / pre-production
 

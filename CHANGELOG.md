@@ -3,6 +3,38 @@
 All notable changes to OmniMed Core are recorded here. This project follows semantic versioning once
 production releases begin.
 
+## [0.36.0] - 2026-12-21
+
+### Added
+
+- **Starter Hospital Services catalogue**: every tenant now receives 47 common hospital services on
+  boot, grouped into Room, Nursing, Consultation, Procedure, Consumable and Other.
+  - Room/bed: General Ward, Semi-Private, Private, Deluxe, ICU, HDU, NICU, Isolation and Day-care.
+  - Nursing: nursing care, ICU nursing, day-care nursing and procedure-room assistance.
+  - Consultation: General Physician, Specialist, Follow-up, Ward visit, Surgeon, Anaesthetist and
+    Dietician.
+  - Procedure: minor/major procedure, OT, dressing, suturing, injection, IV fluids, nebulisation,
+    catheterisation, ECG, oxygen, ventilator, dialysis, blood transfusion, enema, Ryle's tube feeding
+    and physiotherapy.
+  - Consumables: syringe/needle, IV set, gloves, dressing pack, suture material, Foley catheter kit,
+    IV fluid and blood transfusion set.
+  - Other: ambulance service and registration charge.
+- Starter services ship at **₹0.00 price and 0% GST** with SAC `9993`; the Hospital Services page shows
+  an amber notice for active ₹0 services and the bill warns when a ₹0 service is selected.
+- Seeding is additive and idempotent per tenant: matches by seed id, code or case-insensitive name;
+  renamed, edited, deleted or custom services are preserved and never overwritten or resurrected.
+- The demo data seed reuses matching starter services instead of creating duplicate rows.
+
+### Verified
+
+- Fresh-database browser test: 47 starter services appear; add/edit/deactivate/reactivate still work;
+  price edits are preserved across reloads.
+- `npm run check`, terminal build, monitor build and Rust tests pass.
+
+### Database
+
+- No schema change. Schema remains **29**.
+
 ## [0.35.0] - 2026-12-20
 
 ### Added

@@ -792,6 +792,22 @@ The second deployment exists. `npm run build` makes the terminal (editing) app; 
 - Pre-printed letterhead margins still apply to every page.
 - No schema change.
 
+## Starter hospital services seed - built
+
+- Every active tenant receives 47 starter hospital services at boot
+  (`src/db/starterHospitalServices.ts`): 9 Room, 4 Nursing, 7 Consultation, 17 Procedure,
+  8 Consumable and 2 Other.
+- Starter rows use stable ids `service-seed-<tenant>-<code>`, price `0`, GST `0%`, SAC `9993`,
+  active. Centres must edit their own price, GST and SAC before billing.
+- Seeding is additive and idempotent per tenant: skips a service when the seed id, code or
+  case-insensitive name already exists (including soft-deleted rows), so local edits/deletions are
+  preserved and later starter additions can ship safely.
+- The Hospital Services page shows an amber notice while active services still have a ₹0.00 price;
+  the admission bill shows a warning when a selected service is priced at ₹0.00.
+- Demo seed reuses matching existing services for its sample charges instead of creating duplicates.
+- No schema change (schema 29); startup calls the seeder in both the Tauri SQLCipher source and the
+  browser WASM source.
+
 ## Hospital Services catalogue page - built
 
 - New **Hospital Services** page in the Hospital section (nav + route `/hospital-services`), available

@@ -1,7 +1,7 @@
 # Local Google Drive CSV export
 
 Last updated: 20 November 2026<br>
-Applies to: OmniMed Core desktop `0.35.0+`, schema `29+`
+Applies to: OmniMed Core desktop `0.36.0+`, schema `29+`
 
 ## What it does
 
