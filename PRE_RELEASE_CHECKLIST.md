@@ -277,6 +277,12 @@ Record accession/sample IDs for both blocked and allowed disposal cases.
 - [ ] Pharmacy sales, payment mix, stock value, low-stock and 90-day expiry alerts agree with inventory
 - [ ] Hospital Services page lists/creates/edits/deactivates services for both operator and admin; duplicate codes rejected; audit events written
 - [ ] Fresh install and upgrade seed 47 starter hospital services once; local edits/deletions preserved and no duplicates on restart
+- [ ] Employees module appears under Staff, is toggleable in Settings → Modules & logo, and disappears/route-blocks when disabled or unlicensed
+- [ ] Operators manage non-salary employee fields, shifts (overnight/multiple weekly offs), roster and attendance; Salary buttons and Payroll tab are admin-only
+- [ ] Monthly (paid units / calendar days, weekly off and holiday paid), daily (paid days only) and hourly (shift/worked minutes including overnight) calculations, overtime, fixed and % components and adjustments match expected amounts
+- [ ] Missing salary structure and negative net block finalisation; finalized month locks attendance, roster, adjustments and salary; payslip A4 prints letterhead, lines, net, amount in words and paid info
+- [ ] Mark paid is one-time/append-only; salary payments do not post into Expenses; employee/shift/salary/roster/attendance/adjustment/finalization/payment audit events exist
+- [ ] Monitor/post-grace mode shows Employees read-only and keeps payslip print; pre-0.37 licences show Employees Not licensed until reissued
 - [ ] Hospital active admissions, period admissions/discharges, charges/payments and outstanding agree
 - [ ] CSV downloads one daily row per date and is formula-injection guarded
 - [ ] Print prints only the active tab with range/tab/export controls hidden

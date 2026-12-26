@@ -123,6 +123,7 @@ It runs migrations against synthetic databases in `sql.js` and verifies:
 | Migration 27 referral source | Historical migration retained; schema 28 reverts the invoice columns |
 | Migration 28 doctor type | Doctors gain `type`; legacy invoices lose the unused referral columns |
 | Migration 29 restored report date | Fresh databases gain `report_orders.report_date`; upgraded databases keep the existing column |
+| Migration 30 employees/payroll | Fresh and existing databases gain the nine tenant-scoped employee/shift/attendance/payroll tables |
 | Migration 21 GST reset | Historical GST corrections remain deterministic |
 
 The harness also checks that fresh databases have the expected starter test catalogue and that tenant
@@ -259,6 +260,23 @@ Run after the automated gate passes.
     ₹0 service shows the bill warning, editing a starter price persists after restart, and restarting
     the app does not duplicate services. On an existing install, confirm 47 starter services are added
     once without touching locally edited or deleted services.
+18. **Employees module:** confirm **Employees** appears under Staff, is listed in Settings →
+    Modules & logo and can be hidden/shown there (route blocks when hidden).
+    - As an operator add/edit an employee (bank/statutory fields absent) and confirm you can create
+      shifts (including an overnight shift), bulk-assign roster, mark attendance and use bulk mark
+      present; confirm Salary buttons and the Payroll tab are absent.
+    - As an administrator add effective-dated monthly, daily and hourly salary structures with
+      fixed and % components, assign a roster override, mark attendance (present/absent/half day/
+      paid leave/weekly off/holiday and overtime), add monthly earning/deduction adjustments, and
+      verify the preview amounts and warnings.
+    - Confirm finalisation is blocked when a salary structure is missing or deductions exceed gross;
+      finalise payroll and confirm payslips are generated, attendance/roster/adjustments/salary are
+      locked for the month, and the monthly Payslip prints on centre letterhead with earnings,
+      deductions, net pay and amount in words.
+    - Mark a payslip paid (mode/reference/note); confirm it cannot be marked again, salary payments
+      do not appear in Expenses, and audit events are written.
+    - Confirm operator/monitor/post-grace read-only modes cannot edit attendance/payroll and that a
+      pre-0.37 licence shows Employees as **Not licensed** until reissued.
 
 ### 5.4 Backup verification
 

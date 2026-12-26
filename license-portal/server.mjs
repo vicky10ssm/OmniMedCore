@@ -31,10 +31,10 @@ mkdirSync(DATA_DIR, { recursive: true });
 
 const privateKey = readFileSync(KEY_PATH, "utf8");
 const editionModules = {
-  diagnostics: ["patients","billing","invoices","dues","samples","reports","tests","doctors","expenses","compliance"],
-  pharmacy: ["patients","pharmacy","expenses","compliance"],
-  hospital: ["patients","admissions","expenses","compliance"],
-  complete: ["patients","billing","invoices","dues","admissions","samples","reports","tests","doctors","pharmacy","expenses","compliance"],
+  diagnostics: ["patients","billing","invoices","dues","samples","reports","tests","doctors","expenses","employees","compliance"],
+  pharmacy: ["patients","pharmacy","expenses","employees","compliance"],
+  hospital: ["patients","admissions","expenses","employees","compliance"],
+  complete: ["patients","billing","invoices","dues","admissions","samples","reports","tests","doctors","pharmacy","employees","expenses","compliance"],
   custom: [],
 };
 const knownModules = new Set(Object.values(editionModules).flat());

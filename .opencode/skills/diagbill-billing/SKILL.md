@@ -58,6 +58,8 @@ Use this skill for financial behavior. Preserve the existing accounting invarian
 - Expenses carry a multi-select module attribution (`pathology`, `xray`, `pharmacy`, `hospital`,
   `general`) stored as JSON in `expenses.modules`. Shared expenses are tagged, not split. Preserve this
   field in entry, edit, list, filter, search and CSV export.
+- Employee salary payments live in the Employees payroll module only; do not post payslips into
+  Expenses or the cash-profit dashboard.
 
 ## Referral commissions are removed
 

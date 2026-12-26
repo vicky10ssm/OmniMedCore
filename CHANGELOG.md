@@ -3,6 +3,61 @@
 All notable changes to OmniMed Core are recorded here. This project follows semantic versioning once
 production releases begin.
 
+## [0.37.0] - 2026-12-26
+
+### Added
+
+- **Employees module** (`employees`) under **Staff → Employees**.
+  - Licensed module included in all standard editions and selectable in Custom; administrators can
+    also toggle it per clinic in **Settings → Modules & logo**.
+  - Operators manage non-salary employee fields, flexible shift templates, roster and attendance;
+    salary structures, payroll, payslips and salary payment marking are administrator-only.
+  - Read-only monitor and post-grace licence mode keep viewing and payslip printing while hiding
+    every write control.
+- **Employee directory:** code, contact/address, gender, DOB, flexible department with suggestions,
+  designation, employment type, active/inactive/left status, joining/leaving dates, default shift
+  and administrator-only bank/IFSC/PAN/UAN/ESI fields. Unique employee code when entered.
+- **Flexible shifts & roster:** any start/end time including overnight shifts, break minutes,
+  multiple weekly-off weekdays, active flag and notes; monthly roster grid with per-day shift or
+  OFF overrides, bulk assign over a date range and selected weekdays, and clear month overrides.
+- **Attendance register:** present, absent, half day, paid leave, unpaid leave, weekly off and
+  holiday; optional check-in/out, worked-minutes override, overtime minutes and note; bulk mark
+  unmarked non-off days present; scheduled weekly offs handled automatically; unmarked working days
+  flagged as loss of pay.
+- **Salary structures (admin-only, effective-dated):** monthly, daily and hourly pay bases; base pay
+  and optional overtime rate per hour; fixed ₹ or % of earned base earnings/deductions (HRA, PF,
+  ESI, professional tax, TDS or custom). Configurable instead of hard-coded statutory rules.
+- **Monthly adjustments (admin-only):** one-off earning/deduction lines per employee before
+  finalisation.
+- **Payroll finalisation & payslips (admin-only):** preview from attendance, roster/default shifts,
+  salary and adjustments; blocks missing salary structures and negative net; finalisation snapshots
+  payslips and locks attendance, roster, adjustments and salary for the month. A4 payslip on centre
+  letterhead with paid units, earnings, deductions, net pay, amount in words and payment details.
+- **Salary payment tracking (admin-only):** mark a finalised payslip paid with date, mode
+  (bank/cash/UPI/card/cheque), reference and note; paid marking is final and cannot be repeated or
+  edited. Salary payments are **not** posted to Expenses or the dashboards.
+- Audit events for employee, shift, salary structure, roster, attendance, adjustment, payroll
+  finalisation and payslip payment actions.
+
+### Verified
+
+- Isolated engine test: 17/17 checks passed — monthly prorating and components/overtime/adjustments,
+  daily wage, hourly with overnight roster shift, missing-salary block, month lock for
+  attendance/roster/adjustments/salary, duplicate finalisation block, one-time paid marking and
+  audit events.
+- Browser UI verified as administrator (salary history, roster, attendance, finalized payroll,
+  payslip print modal) and operator (staff/roster/attendance tabs available; Payroll tab, salary
+  buttons and bank/statutory fields hidden).
+- `npm run check`, terminal build, monitor build and Rust tests pass.
+
+### Database
+
+- Schema **30** adds `shifts`, `employees`, `salary_structures`, `salary_components`,
+  `employee_roster`, `attendance`, `payroll_adjustments`, `payroll_runs` and `payslips`
+  (tenant-scoped, sync metadata, additive tolerant migration).
+- Full local CSV snapshots include the new employee/payroll tables; protect the Drive folder.
+- Pre-0.37 licences omit `employees`; reissue the licence to enable the module.
+
 ## [0.36.0] - 2026-12-21
 
 ### Added

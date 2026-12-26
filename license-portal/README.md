@@ -7,7 +7,8 @@ without network access.
 ## What is implemented
 
 - Web admin UI and JSON API for licence administration.
-- Edition presets: Diagnostics, Pharmacy, Hospital, Complete, Custom.
+- Edition presets: Diagnostics, Pharmacy, Hospital, Complete, Custom. All standard presets include the
+  `employees` module (staff, shifts, attendance, payroll); Custom can select any supported module.
 - Multiple tenant IDs and device IDs per licence, terminal cap, expiry, 30-day grace default.
 - Signed licence-file download, renewal and revocation.
 - Local JSON persistence in `data/licenses.json`.

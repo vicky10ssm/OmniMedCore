@@ -187,4 +187,13 @@ export const TENANT_TABLES = [
   "pharmacy_batches",
   "pharmacy_sales",
   "pharmacy_sale_items",
+  "shifts",
+  "employees",
+  "salary_structures",
+  "salary_components",
+  "employee_roster",
+  "attendance",
+  "payroll_adjustments",
+  "payroll_runs",
+  "payslips",
 ] as const;

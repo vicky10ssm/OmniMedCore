@@ -108,11 +108,11 @@
   </section>
 </main>
 <script>
-const MODULES = ["patients","billing","invoices","dues","admissions","samples","reports","tests","doctors","pharmacy","expenses","compliance"];
+const MODULES = ["patients","billing","invoices","dues","admissions","samples","reports","tests","doctors","pharmacy","employees","expenses","compliance"];
 const EDITIONS = {
-  diagnostics: ["patients","billing","invoices","dues","samples","reports","tests","doctors","expenses","compliance"],
-  pharmacy: ["patients","pharmacy","expenses","compliance"],
-  hospital: ["patients","admissions","expenses","compliance"],
+  diagnostics: ["patients","billing","invoices","dues","samples","reports","tests","doctors","expenses","employees","compliance"],
+  pharmacy: ["patients","pharmacy","expenses","employees","compliance"],
+  hospital: ["patients","admissions","expenses","employees","compliance"],
   complete: MODULES,
   custom: []
 };

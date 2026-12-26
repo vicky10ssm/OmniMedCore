@@ -77,6 +77,13 @@ const NAV: NavItem[] = [
     adminOnly: true,
   },
   { to: "/pharmacy", label: "Pharmacy", icon: "flask", section: "Pharmacy", moduleId: "pharmacy" },
+  {
+    to: "/employees",
+    label: "Employees",
+    icon: "idcard",
+    section: "Staff",
+    moduleId: "employees",
+  },
   { to: "/expenses", label: "Expenses", icon: "wallet", section: "Money", moduleId: "expenses" },
   {
     to: "/compliance",

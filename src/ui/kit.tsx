@@ -37,6 +37,8 @@ const PATHS: Record<string, string> = {
   check: "M20 6L9 17l-5-5",
   alert: "M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
   arrowLeft: "M19 12H5M12 19l-7-7 7-7",
+  idcard:
+    "M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 17c0-2 1.7-3 4-3s4 1 4 3M15 8h4M15 12h4",
 };
 
 export function Icon({

@@ -63,6 +63,11 @@ export const MODULE_DEFINITIONS = [
     description: "Medicine inventory, batches, expiry, stock and dispensing",
   },
   {
+    id: "employees",
+    label: "Employees",
+    description: "Staff records, shifts, roster, attendance, salary and payroll",
+  },
+  {
     id: "expenses",
     label: "Expenses",
     description: "Expense entry and category reporting",

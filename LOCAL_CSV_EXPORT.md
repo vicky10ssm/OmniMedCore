@@ -1,7 +1,7 @@
 # Local Google Drive CSV export
 
 Last updated: 20 November 2026<br>
-Applies to: OmniMed Core desktop `0.36.0+`, schema `29+`
+Applies to: OmniMed Core desktop `0.37.0+`, schema `30+`
 
 ## What it does
 
@@ -115,9 +115,13 @@ Authentication secrets are excluded even from the full snapshot:
 - `users.totp_last_step`
 
 Internal runtime secrets and licence DPAPI blobs are not database tables and are never part of the
-Google Drive export. The full snapshot does contain patient-identifying and clinical data; protect the
-Google Drive folder and sharing permissions accordingly. It is still **not a backup**: use the
-SQLCipher backup in [BACKUP_RESTORE.md](BACKUP_RESTORE.md).
+Google Drive export. The full snapshot does contain patient-identifying and clinical data, and from
+schema 30 also **employee and payroll data** (`employees.csv`, `shifts.csv`, `salary_structures.csv`,
+`salary_components.csv`, `attendance.csv`, `employee_roster.csv`, `payroll_adjustments.csv`,
+`payroll_runs.csv`, `payslips.csv`, including bank/IFSC/PAN/UAN fields and salary figures). Protect the
+Google Drive folder and sharing permissions accordingly; the external dashboard kit ignores these
+tables. It is still **not a backup**: use the SQLCipher backup in
+[BACKUP_RESTORE.md](BACKUP_RESTORE.md).
 
 ### Optional Google dashboard
 

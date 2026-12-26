@@ -29,8 +29,8 @@ Load it before touching the test catalogue.
 - Other: **0**
 - Active parameters: **386**
 - Combined packages: **29** total (27 seeded by this skill, plus 2 original packages)
-- Schema: **29**
-- Current release at time of writing: **0.36.0**
+- Schema: **30**
+- Current release at time of writing: **0.37.0**
 
 Counts change when tests/parameters/packages are added. The generated reference files are authoritative
 for the current snapshot; the source modules are authoritative if they disagree.

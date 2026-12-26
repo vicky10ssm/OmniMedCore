@@ -1,8 +1,8 @@
 # OmniMed Core buyer documentation
 
 Last updated: 20 November 2026  
-Product version: `0.36.0`  
-Database schema: `29`
+Product version: `0.37.0`  
+Database schema: `30`
 
 **OmniMed Core** is the umbrella product name. The internal package/browser storage keys retain the
 historical `diagbill` identifier; this does not affect buyer branding.
@@ -73,6 +73,7 @@ Compliance source detail remains in [`../COMPLIANCE.md`](../COMPLIANCE.md).
 | Verticals | Diagnostics · Pharmacy · Hospital; licensed edition plus per-tenant module visibility |
 | Hospital | Admission/ward/bed/discharge plus generic IPD service charges, payments, balance and bill print |
 | Pharmacy | Medicine master, batch/expiry inventory, stock receipt, dispensing, GST pharmacy receipt |
+| Staff | Employees (all standard editions/Custom, toggled in Settings), flexible shifts/roster, attendance, configurable salary structures, payroll and payslips; salary/payroll admin-only |
 | Licensing | Signed offline licence bound to tenant + Windows hardware fingerprint, DPAPI storage and clock-rollback checks; Diagnostics/Pharmacy/Hospital/Complete/Custom editions; 30-day grace and read-only after grace |
 | Module branding | OmniMed Core umbrella brand; licensed modules then toggled per tenant in Settings |
 | Billing | GST invoices, packages, discounts, dues, payments, cancellations |

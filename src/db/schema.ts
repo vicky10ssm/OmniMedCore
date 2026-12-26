@@ -2025,6 +2025,185 @@ export const MIGRATIONS: Migration[] = [
       ALTER TABLE report_orders ADD COLUMN report_date INTEGER;
     `,
   },
+  {
+    version: 30,
+    name: "employees shifts attendance and payroll",
+    tolerant: true,
+    sql: `
+      CREATE TABLE IF NOT EXISTS shifts (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        start_time TEXT NOT NULL DEFAULT '09:00',
+        end_time TEXT NOT NULL DEFAULT '18:00',
+        break_minutes INTEGER NOT NULL DEFAULT 0,
+        weekly_off_days TEXT NOT NULL DEFAULT '[0]',
+        is_active INTEGER NOT NULL DEFAULT 1,
+        notes TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_shifts_tenant ON shifts(tenant_id, is_active);
+
+      CREATE TABLE IF NOT EXISTS employees (
+        id TEXT PRIMARY KEY,
+        employee_code TEXT NOT NULL DEFAULT '',
+        name TEXT NOT NULL,
+        phone TEXT NOT NULL DEFAULT '',
+        email TEXT NOT NULL DEFAULT '',
+        address TEXT NOT NULL DEFAULT '',
+        gender TEXT NOT NULL DEFAULT '',
+        date_of_birth TEXT NOT NULL DEFAULT '',
+        date_of_joining TEXT NOT NULL DEFAULT '',
+        date_of_leaving TEXT NOT NULL DEFAULT '',
+        department TEXT NOT NULL DEFAULT '',
+        designation TEXT NOT NULL DEFAULT '',
+        employment_type TEXT NOT NULL DEFAULT 'full_time',
+        status TEXT NOT NULL DEFAULT 'active'
+          CHECK (status IN ('active','inactive','left')),
+        default_shift_id TEXT NOT NULL DEFAULT '',
+        bank_name TEXT NOT NULL DEFAULT '',
+        bank_account TEXT NOT NULL DEFAULT '',
+        ifsc TEXT NOT NULL DEFAULT '',
+        pan TEXT NOT NULL DEFAULT '',
+        uan TEXT NOT NULL DEFAULT '',
+        esi_number TEXT NOT NULL DEFAULT '',
+        notes TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_employees_tenant_name ON employees(tenant_id, name);
+      CREATE INDEX IF NOT EXISTS idx_employees_tenant_status ON employees(tenant_id, status);
+      CREATE INDEX IF NOT EXISTS idx_employees_tenant_code ON employees(tenant_id, employee_code);
+
+      CREATE TABLE IF NOT EXISTS salary_structures (
+        id TEXT PRIMARY KEY,
+        employee_id TEXT NOT NULL,
+        effective_from TEXT NOT NULL,
+        pay_type TEXT NOT NULL DEFAULT 'monthly'
+          CHECK (pay_type IN ('monthly','daily','hourly')),
+        base_pay_paise INTEGER NOT NULL DEFAULT 0,
+        overtime_rate_paise INTEGER NOT NULL DEFAULT 0,
+        notes TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_salary_structures_employee
+        ON salary_structures(tenant_id, employee_id, effective_from);
+
+      CREATE TABLE IF NOT EXISTS salary_components (
+        id TEXT PRIMARY KEY,
+        employee_id TEXT NOT NULL,
+        effective_from TEXT NOT NULL,
+        name TEXT NOT NULL,
+        kind TEXT NOT NULL DEFAULT 'earning'
+          CHECK (kind IN ('earning','deduction')),
+        calc_type TEXT NOT NULL DEFAULT 'fixed'
+          CHECK (calc_type IN ('fixed','percent')),
+        amount_paise INTEGER NOT NULL DEFAULT 0,
+        percent_bp INTEGER NOT NULL DEFAULT 0,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_salary_components_employee
+        ON salary_components(tenant_id, employee_id, effective_from);
+
+      CREATE TABLE IF NOT EXISTS employee_roster (
+        id TEXT PRIMARY KEY,
+        employee_id TEXT NOT NULL,
+        date TEXT NOT NULL,
+        shift_id TEXT NOT NULL DEFAULT '',
+        note TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_employee_roster_date
+        ON employee_roster(tenant_id, date, employee_id);
+
+      CREATE TABLE IF NOT EXISTS attendance (
+        id TEXT PRIMARY KEY,
+        employee_id TEXT NOT NULL,
+        date TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'present'
+          CHECK (status IN ('present','absent','half_day','paid_leave','unpaid_leave','weekly_off','holiday')),
+        shift_id TEXT NOT NULL DEFAULT '',
+        check_in TEXT NOT NULL DEFAULT '',
+        check_out TEXT NOT NULL DEFAULT '',
+        worked_minutes INTEGER NOT NULL DEFAULT 0,
+        overtime_minutes INTEGER NOT NULL DEFAULT 0,
+        note TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_attendance_date
+        ON attendance(tenant_id, date, employee_id);
+      CREATE INDEX IF NOT EXISTS idx_attendance_employee
+        ON attendance(tenant_id, employee_id, date);
+
+      CREATE TABLE IF NOT EXISTS payroll_adjustments (
+        id TEXT PRIMARY KEY,
+        employee_id TEXT NOT NULL,
+        month TEXT NOT NULL,
+        kind TEXT NOT NULL DEFAULT 'earning'
+          CHECK (kind IN ('earning','deduction')),
+        name TEXT NOT NULL,
+        amount_paise INTEGER NOT NULL DEFAULT 0,
+        note TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_payroll_adjustments_month
+        ON payroll_adjustments(tenant_id, month, employee_id);
+
+      CREATE TABLE IF NOT EXISTS payroll_runs (
+        id TEXT PRIMARY KEY,
+        month TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'finalized'
+          CHECK (status IN ('finalized')),
+        employee_count INTEGER NOT NULL DEFAULT 0,
+        gross_paise INTEGER NOT NULL DEFAULT 0,
+        deductions_paise INTEGER NOT NULL DEFAULT 0,
+        net_paise INTEGER NOT NULL DEFAULT 0,
+        finalized_at INTEGER NOT NULL,
+        finalized_by TEXT NOT NULL DEFAULT '',
+        notes TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_payroll_runs_tenant_month
+        ON payroll_runs(tenant_id, month);
+
+      CREATE TABLE IF NOT EXISTS payslips (
+        id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL,
+        employee_id TEXT NOT NULL,
+        employee_code TEXT NOT NULL DEFAULT '',
+        employee_name TEXT NOT NULL,
+        department TEXT NOT NULL DEFAULT '',
+        designation TEXT NOT NULL DEFAULT '',
+        pay_type TEXT NOT NULL DEFAULT 'monthly',
+        month TEXT NOT NULL,
+        paid_units REAL NOT NULL DEFAULT 0,
+        total_days INTEGER NOT NULL DEFAULT 0,
+        worked_minutes INTEGER NOT NULL DEFAULT 0,
+        overtime_minutes INTEGER NOT NULL DEFAULT 0,
+        base_earned_paise INTEGER NOT NULL DEFAULT 0,
+        earnings_json TEXT NOT NULL DEFAULT '[]',
+        deductions_json TEXT NOT NULL DEFAULT '[]',
+        gross_paise INTEGER NOT NULL DEFAULT 0,
+        deductions_paise INTEGER NOT NULL DEFAULT 0,
+        net_paise INTEGER NOT NULL DEFAULT 0,
+        paid_at INTEGER,
+        payment_mode TEXT NOT NULL DEFAULT '',
+        payment_reference TEXT NOT NULL DEFAULT '',
+        payment_note TEXT NOT NULL DEFAULT '',
+        ${SYNC_COLUMNS},
+        ${TENANT_COLUMN}
+      );
+      CREATE INDEX IF NOT EXISTS idx_payslips_run ON payslips(tenant_id, run_id);
+      CREATE INDEX IF NOT EXISTS idx_payslips_employee ON payslips(tenant_id, employee_id, month);
+    `,
+  },
 ];
 
 /** First-boot seed data: lab settings, admin user, expense categories, sample catalog. */
