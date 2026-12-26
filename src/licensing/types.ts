@@ -50,6 +50,7 @@ export const READ_ONLY_MODULES = new Set<ModuleId>([
   "admissions",
   "reports",
   "pharmacy",
+  "employees",
   "expenses",
   "compliance",
 ]);
@@ -66,9 +67,10 @@ export const EDITION_MODULES: Record<Edition, ModuleId[]> = {
     "doctors",
     "expenses",
     "compliance",
+    "employees",
   ],
-  pharmacy: ["patients", "pharmacy", "expenses", "compliance"],
-  hospital: ["patients", "admissions", "expenses", "compliance"],
+  pharmacy: ["patients", "pharmacy", "expenses", "compliance", "employees"],
+  hospital: ["patients", "admissions", "expenses", "compliance", "employees"],
   complete: [
     "patients",
     "billing",
@@ -80,6 +82,7 @@ export const EDITION_MODULES: Record<Edition, ModuleId[]> = {
     "tests",
     "doctors",
     "pharmacy",
+    "employees",
     "expenses",
     "compliance",
   ],

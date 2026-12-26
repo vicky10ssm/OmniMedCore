@@ -61,6 +61,11 @@ OmniMed Core is branded across Diagnostics, Pharmacy and Hospital. The same tena
 - Pharmacy: medicine/batch/expiry stock, dispensing, GST receipts and stock deduction.
 - Hospital: admissions, ward/bed, treating doctor, discharge summary, generic hospital service
   catalogue, IPD charges/payments/balance and bill print.
+- Employees: staff directory, flexible shift templates, monthly roster, attendance, configurable
+  salary structures, locked payroll and payslips. Available in all standard editions/Custom and
+  toggleable in Settings. Operators manage non-salary staff, shifts, roster and attendance only;
+  salary structures, payroll and payslips are admin-only. Salary payments are not posted to
+  Expenses. See `.opencode/skills/diagbill-employees/SKILL.md`.
 
 New modules use the same tenant columns, module-visibility model and local-export triggers where they
 produce a financial transaction. They are not a full HIS or chain-pharmacy ERP. See the skill

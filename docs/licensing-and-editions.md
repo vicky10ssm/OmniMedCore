@@ -18,11 +18,18 @@ operational simplicity. Operators work from Expenses and do not see Settings or 
 
 | Edition | Licensed module set |
 | --- | --- |
-| Diagnostics | Patients, New bill, Invoices, Dues, Samples, Reports, Tests & Packages, Doctors, Expenses, Compliance |
-| Pharmacy | Patients, Pharmacy, Expenses, Compliance |
-| Hospital | Patients, Admissions plus generic hospital service/IPD billing, Expenses, Compliance |
+| Diagnostics | Patients, New bill, Invoices, Dues, Samples, Reports, Tests & Packages, Doctors, Expenses, Employees, Compliance |
+| Pharmacy | Patients, Pharmacy, Expenses, Employees, Compliance |
+| Hospital | Patients, Admissions plus generic hospital service/IPD billing, Expenses, Employees, Compliance |
 | Complete | All current modules |
 | Custom | A vendor-selected subset of the modules above |
+
+**Employees** (staff records, flexible shifts/roster, attendance, configurable salary components,
+payroll and payslips) is included in every standard edition and selectable in Custom licences.
+Administrators can still hide or show it per clinic in Settings → Modules & logo. Licences issued
+before **0.37.0** do not contain the `employees` module; reissue the licence to add it. Within the
+module, operators manage non-salary employee fields, shift templates, roster and attendance;
+salary structures, payroll runs, payslips and salary payment marking are administrator-only.
 
 Hospital's generic billing is a service sheet attached to an admission: hospital-defined room, nursing,
 procedure, consultation or consumable services; quantity; GST; payments; balance; and A4 print. It is not
@@ -237,6 +244,10 @@ See [license-portal/README.md](../license-portal/README.md) for key management, 
 14. Renew and re-import; confirm the new expiry and modules.
 15. Remove the test licence in DEV and confirm the complete development licence returns.
 16. Search production bundles for `DEV-LICENSE`, seed hooks, portal tokens and private-key material.
+17. Confirm **Employees** appears in Settings → Modules & logo for a new licence, can be toggled
+    per clinic, hides its route when disabled, and shows operators staff/roster/attendance without
+    salary or Payroll controls.
+18. Confirm an older licence without `employees` shows Employees as **Not licensed** until reissued.
 
 ## Boundaries and release gates
 

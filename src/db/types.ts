@@ -520,3 +520,151 @@ export interface TenantRow {
   dirty: number;
   deleted: number;
 }
+
+// ---- Employees, shifts, attendance and payroll ----
+
+export type EmployeeStatus = "active" | "inactive" | "left";
+export type EmploymentType = "full_time" | "part_time" | "contract" | "intern";
+export type PayType = "monthly" | "daily" | "hourly";
+export type AttendanceStatus =
+  | "present"
+  | "absent"
+  | "half_day"
+  | "paid_leave"
+  | "unpaid_leave"
+  | "weekly_off"
+  | "holiday";
+export type PayrollAdjustmentKind = "earning" | "deduction";
+
+export interface ShiftRow extends SyncCols {
+  id: string;
+  name: string;
+  start_time: string;
+  end_time: string;
+  break_minutes: number;
+  weekly_off_days: string;
+  is_active: number;
+  notes: string;
+}
+
+export interface EmployeeRow extends SyncCols {
+  id: string;
+  employee_code: string;
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  gender: string;
+  date_of_birth: string;
+  date_of_joining: string;
+  date_of_leaving: string;
+  department: string;
+  designation: string;
+  employment_type: EmploymentType;
+  status: EmployeeStatus;
+  default_shift_id: string;
+  bank_name: string;
+  bank_account: string;
+  ifsc: string;
+  pan: string;
+  uan: string;
+  esi_number: string;
+  notes: string;
+}
+
+export interface SalaryStructureRow extends SyncCols {
+  id: string;
+  employee_id: string;
+  effective_from: string;
+  pay_type: PayType;
+  base_pay_paise: number;
+  overtime_rate_paise: number;
+  notes: string;
+}
+
+export interface SalaryComponentRow extends SyncCols {
+  id: string;
+  employee_id: string;
+  effective_from: string;
+  name: string;
+  kind: PayrollAdjustmentKind;
+  calc_type: "fixed" | "percent";
+  amount_paise: number;
+  percent_bp: number;
+  sort_order: number;
+}
+
+export interface EmployeeRosterRow extends SyncCols {
+  id: string;
+  employee_id: string;
+  date: string;
+  shift_id: string;
+  note: string;
+}
+
+export interface AttendanceRow extends SyncCols {
+  id: string;
+  employee_id: string;
+  date: string;
+  status: AttendanceStatus;
+  shift_id: string;
+  check_in: string;
+  check_out: string;
+  worked_minutes: number;
+  overtime_minutes: number;
+  note: string;
+}
+
+export interface PayrollAdjustmentRow extends SyncCols {
+  id: string;
+  employee_id: string;
+  month: string;
+  kind: PayrollAdjustmentKind;
+  name: string;
+  amount_paise: number;
+  note: string;
+}
+
+export interface PayrollRunRow extends SyncCols {
+  id: string;
+  month: string;
+  status: "finalized";
+  employee_count: number;
+  gross_paise: number;
+  deductions_paise: number;
+  net_paise: number;
+  finalized_at: number;
+  finalized_by: string;
+  notes: string;
+}
+
+export interface PayslipRow extends SyncCols {
+  id: string;
+  run_id: string;
+  employee_id: string;
+  employee_code: string;
+  employee_name: string;
+  department: string;
+  designation: string;
+  pay_type: PayType;
+  month: string;
+  paid_units: number;
+  total_days: number;
+  worked_minutes: number;
+  overtime_minutes: number;
+  base_earned_paise: number;
+  earnings_json: string;
+  deductions_json: string;
+  gross_paise: number;
+  deductions_paise: number;
+  net_paise: number;
+  paid_at: number | null;
+  payment_mode: string;
+  payment_reference: string;
+  payment_note: string;
+}
+
+export interface PayslipLine {
+  name: string;
+  amount_paise: number;
+}

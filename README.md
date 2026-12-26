@@ -16,11 +16,15 @@ tenant-scoped configuration.
 
 | Edition | Modules |
 | --- | --- |
-| Diagnostics | Patients, billing, invoices, dues, samples, reports, tests/packages, doctors, expenses, compliance |
-| Pharmacy | Patients, pharmacy, expenses, compliance |
-| Hospital | Patients, admissions, Hospital Services catalogue, generic IPD service billing, expenses, compliance |
+| Diagnostics | Patients, billing, invoices, dues, samples, reports, tests/packages, doctors, expenses, employees, compliance |
+| Pharmacy | Patients, pharmacy, expenses, employees, compliance |
+| Hospital | Patients, admissions, Hospital Services catalogue, generic IPD service billing, expenses, employees, compliance |
 | Complete | All current modules |
 | Custom | Vendor-approved module subset |
+
+Staff/HR is flexible in both places: a licence includes Employees for all standard editions
+(Custom can select it) and administrators can still switch the module off or on per clinic in
+Settings → Modules & logo.
 
 Effective modules are:
 
@@ -28,9 +32,11 @@ Effective modules are:
 licensed modules ∩ clinic-enabled modules
 ```
 
-Dashboard, Settings, Radiologists, Pathologists and Compliance are administrator-only. Terminal operators
-work from Expenses and do not see the Dashboard, Settings, professional catalogue, Compliance or the
-Expenses profitability card.
+Disabling Employees in Settings hides it from navigation and blocks its routes; Dashboard and
+Settings remain administrator-only. For Enabled modules, operators can manage employee records
+(non-salary fields), shift templates, roster and attendance; salary structures, payroll runs,
+payslips and salary payments are administrator-only. Terminal operators do not see the Dashboard,
+Settings, Radiologists/Pathologists admin catalogues, Compliance or the Expenses profitability card.
 
 ## Current capabilities
 
@@ -56,6 +62,13 @@ Expenses profitability card.
 - Disposal is blocked until every linked test has complete entered results
 - Hospital admissions, ward/bed, discharge summary, Hospital Services catalogue (47 starter services seeded at ₹0 for every tenant, editable locally) and generic IPD service charges/payments/printing
 - Pharmacy medicine, batch/expiry stock, receipt, dispensing, GST receipt and cancellation
+- Employees: staff directory, flexible shift templates (including overnight and multiple weekly-off days),
+  monthly roster overrides and bulk assignment, attendance register (present/absent/half day/paid or
+  unpaid leave/weekly off/holiday, optional in/out times, worked minutes and overtime), configurable
+  effective-dated salary structures on monthly/daily/hourly pay with fixed or percentage earnings and
+  deductions, per-run adjustments, administrator-only payroll finalisation with payslips and
+  append-only paid marking; operators manage non-salary employee details, shifts, roster and
+  attendance; salary payments are tracked in payroll and are not posted to Expenses
 - Expenses with multi-module attribution (Pathology, X-ray, Pharmacy, Hospital, General/shared), audit evidence and a read-only monitoring build
 - Administrator dashboard with live local Overview, Billing, Diagnostics, Expenses, Pharmacy and Hospital views, preset 1/7/30/90-day and custom date ranges, dependency-free charts, CSV export and print
 - Administrator-only Radiologists and Pathologists catalogues under Diagnostics; both support multiple people with scanned signatures, and the selected person is snapshotted onto the issued report

@@ -792,6 +792,55 @@ The second deployment exists. `npm run build` makes the terminal (editing) app; 
 - Pre-printed letterhead margins still apply to every page.
 - No schema change.
 
+## Employees, attendance and payroll module - built
+
+- New licensed module `employees`, label **Employees**, section **Staff**, route `/employees`, shown
+  in Settings → Modules & logo and combined with clinic-enabled modules. All standard licence
+  edition presets (Diagnostics, Pharmacy, Hospital, Complete) and Custom include it; licences issued
+  before 0.37.0 must be reissued to add it.
+- Operators can manage non-salary employee details, shift templates, roster and attendance.
+  Salary structures, payroll preview/finalisation, payslips and salary payment marking are
+  administrator-only. Read-only monitor/post-grace licence mode keeps viewing and payslip printing
+  with all write controls hidden.
+- Employees: flexible free-text department with suggestions, designation, employment type
+  (full-time/part-time/contract/intern), active/inactive/left status, joining/leaving dates,
+  optional default shift (`weekly_off_days` and payslip-safe bank/statutory fields); unique
+  employee code when entered.
+- Shifts: flexible start/end times including overnight (`end <= start` means next day), break
+  minutes, any set of weekly-off weekdays, active flag and notes.
+- Roster: per-employee per-day override table (`employee_roster`); selecting **OFF** stores an empty
+  shift id, default clears the override. Bulk assign by date range and chosen weekdays for filtered
+  employees. Default schedule = roster override else employee default shift + its weekly-off days.
+- Attendance: month grid for present, absent, half day, paid leave, unpaid leave, weekly off and
+  holiday, with optional check-in/check-out (worked minutes computed from times if given), worked
+  minutes override, overtime minutes, note; bulk "mark unmarked days present" skips scheduled off
+  days. Missing attendance on a scheduled off day is treated as weekly off; other unmarked working
+  days are flagged as loss of pay.
+- Salary structures: effective-dated per employee; pay types **monthly**, **daily**, **hourly**;
+  base pay (monthly basic / daily wage / hourly wage) and optional overtime rate per hour;
+  components are fixed ₹ or % of earned base, earning or deduction, unlimited names (HRA, PF, ESI,
+  professional tax, TDS or custom). Fixed components apply in full; percentage components are
+  computed on earned base.
+  - Monthly: base × paid units / calendar days in month; paid units = present + 0.5×half day +
+    paid leave + weekly off + holiday.
+  - Daily: daily wage × (present + 0.5×half day + paid leave).
+  - Hourly: hourly wage × effective worked minutes / 60; overtime rate applied to OT minutes.
+- Adjustments: per-employee monthly earning/deduction rows editable only before finalisation.
+- Payroll finalisation: preview warns on missing salary structure, deductions above gross and
+  unmarked attendance; finalisation blocks missing structures or negative net, snapshots payslips
+  with earnings/deductions JSON, and locks attendance, roster, adjustments and salary changes for
+  the month. Validation and audit cover employee/shift/salary/roster/attendance/adjustment/
+  finalisation/payslip payment actions.
+- Payslips: simply formatted in-house A4 payslip on the centre letterhead with paid units, earnings,
+  deductions, gross, deductions total, net, amount in words and payment details. Mark paid records
+  date, mode (bank/cash/UPI/card/cheque), reference and note; a paid payslip cannot be marked again
+  or edited. No statutory challan/return or biometric integration.
+- Salary payments are tracked in the Employees payroll only and are **not** posted to Expenses or
+  the cash-profit dashboard.
+- Schema **30** adds `shifts`, `employees`, `salary_structures`, `salary_components`,
+  `employee_roster`, `attendance`, `payroll_adjustments`, `payroll_runs` and `payslips`; full CSV
+  snapshots include these tables (local Drive folder must stay protected).
+
 ## Starter hospital services seed - built
 
 - Every active tenant receives 47 starter hospital services at boot

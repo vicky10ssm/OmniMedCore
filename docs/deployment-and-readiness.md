@@ -1,7 +1,7 @@
 # Deployment, architecture and commercial readiness
 
 Last updated: 10 November 2026  
-Current schema: `29`
+Current schema: `30`
 
 ## Current architecture
 

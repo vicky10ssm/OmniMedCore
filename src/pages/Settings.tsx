@@ -1036,7 +1036,7 @@ export default function Settings() {
                       </span>
                       <span className="block text-xs text-slate-500">
                         {!licensed
-                          ? `Available with the ${module.id === "pharmacy" ? "Pharmacy" : "Hospital"} edition or add-on.`
+                          ? "Not included in the active licence. Reissue it with this module (Custom licences can select any modules)."
                           : module.description}
                       </span>
                     </span>

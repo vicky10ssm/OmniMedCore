@@ -55,11 +55,12 @@ Enquiry / demo
 
 1. Identify the buyer type and required workflow:
    - Diagnostics: patients, billing, invoices, dues, samples, reports, tests, doctors, expenses,
+     employees, compliance.
+   - Pharmacy: patients, pharmacy, expenses, employees, compliance.
+   - Hospital: patients, admissions plus generic IPD service billing, expenses, employees,
      compliance.
-   - Pharmacy: patients, pharmacy, expenses, compliance.
-   - Hospital: patients, admissions plus generic IPD service billing, expenses, compliance.
    - Complete: all current modules.
-   - Custom: a written subset approved by the vendor.
+   - Custom: a written subset approved by the vendor (may include or omit employees).
 2. Record the exact module list. Do not quote “all features” or imply full HIS/LIS/pharmacy ERP scope.
 3. Record:
    - customer legal name
@@ -150,6 +151,10 @@ On the vendor machine:
 
 Current limitation: `maxTerminals` is recorded and checked during portal issuance. Runtime terminal-count
 enforcement and online device registration are release gates.
+
+**Employees module:** since 0.37.0 every standard edition preset and the Custom module picker include
+`employees`. Licences signed before 0.37.0 do not contain it; issue a replacement licence when a
+customer wants the Employees module or has upgraded from an older release.
 
 ## 8. Stage 5 — deliver and activate
 

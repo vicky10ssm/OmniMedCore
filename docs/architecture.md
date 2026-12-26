@@ -1,8 +1,8 @@
 # OmniMed Core architecture and local export design
 
 Last updated: 9 November 2026  
-Current product version: `0.36.0`  
-Current schema: `29`
+Current product version: `0.37.0`  
+Current schema: `30`
 
 ## 1. Status and scope
 
@@ -139,6 +139,16 @@ OmniMed Core is a multi-vertical product; a tenant enables only the modules it o
   payments/balance and bill print.
 - Pharmacy: medicine master, batch/expiry inventory, stock receipt, dispensing, GST receipt and
   transactional stock deduction.
+- Employees (module `employees`, toggled in Settings and included in all standard editions plus
+  Custom): staff directory, flexible shift templates (overnight, multiple weekly-off days),
+  monthly roster overrides and bulk assignment, monthly attendance register, effective-dated
+  salary structures on monthly/daily/hourly pay with fixed or percentage components, per-run
+  adjustments, locked payroll finalisation with snapshotted payslips and append-only paid marking.
+  Operators manage non-salary employee fields, shifts, roster and attendance; salary structures,
+  payroll and payslips are administrator-only. Salary payments are tracked in payroll and are not
+  posted to Expenses. Schema 30 adds `shifts`, `employees`, `salary_structures`,
+  `salary_components`, `employee_roster`, `attendance`, `payroll_adjustments`, `payroll_runs` and
+  `payslips`.
 - Compliance: sample/report/consent evidence, audit page, offline ABDM draft.
 - Settings: administrator-only centre identity, branding/logo, vertical/module visibility, users,
   numbering and terminal configuration. A4 document printing can use the built-in centre header or a

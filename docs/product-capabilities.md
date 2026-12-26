@@ -107,6 +107,23 @@ Status meanings: **Ready**, **Pilot**, **Partial**, **Not available**, **Externa
 | Package/day-wise auto charges, advances | Not available | Charges are added manually; no package engine, deposit/advance ledger or automatic daily posting |
 | Insurance/TPA/cashless workflow | Not available | No claims or authorisation module |
 
+## Employees
+
+| Capability | Status | Description |
+| --- | --- | --- |
+| Employees module | Ready | Licensed module in all standard editions and selectable in Custom; administrators can show/hide it in Settings → Modules & logo; route guarded by `employees`; read-only monitor and post-grace licence mode hide all writes but keep viewing and payslip print |
+| Employee directory | Ready | Code/name/contact/address/gender/DOB, department (flexible free text with suggestions), designation, employment type, active/inactive/left status, joining/leaving dates, default shift, optional bank/IFSC/PAN/UAN/ESI fields (admin-only); operator edits limited to non-salary fields |
+| Flexible shift templates | Ready | Any start/end time including overnight shifts, break minutes, multiple weekly-off days (or none), active flag and notes; managed by operators and administrators |
+| Roster | Ready | Month grid with per-employee per-day shift override or special **OFF**; bulk assign a shift to filtered employees over a date range with selected weekdays; default shift and its weekly-off days apply when no override |
+| Attendance register | Ready | Month grid with present, absent, half day, paid leave, unpaid leave, weekly off and holiday; optional check-in/check-out, worked-minutes override, overtime minutes and note; bulk mark unmarked non-off days present; scheduled weekly offs handled automatically; unmarked working days flagged as loss of pay |
+| Salary structures | Admin-only, Ready | Effective-dated per employee; pay basis **monthly**, **daily** or **hourly**; base pay and optional overtime rate; flexible earnings/deductions as fixed ₹ or % of earned base; unlimited components (e.g. HRA, special allowance, PF, ESI, professional tax, TDS) |
+| Payroll preview and finalisation | Admin-only, Ready | Month preview computes paid units and amounts from attendance, roster/default shifts, salary structure and one-off monthly adjustments; warns and blocks missing salary structures or deductions exceeding gross; finalise snapshots payslips and locks attendance, roster, adjustments and salary edits for the month |
+| Adjustments | Admin-only, Ready | Per-employee monthly one-off earnings and deductions (incentives, arrears, advances, canteen, exceptions) editable only before finalisation |
+| Payslips | Admin-only, Ready | A4 printable payslip on centre letterhead with employee details, pay basis, paid units, earnings, deductions, gross, deductions total, net pay, amount in words and payment details; payslips are snapshots |
+| Salary payment tracking | Admin-only, Ready | Mark each finalised payslip paid with date, mode (bank/cash/UPI/card/cheque), reference and note; paid marking is final and cannot be repeated or edited; salary payments are tracked in payroll and **not posted into the Expenses module** |
+| Payroll audit | Ready | Audit events for employee, shift, salary structure, roster, attendance, adjustment, finalisation and payslip payment actions |
+| Statutory challans/returns | Not available | Deductions are configurable components; no PF/ESI/PT/TDS filing, challan generation, biometric import or full HRMS |
+
 ## Pharmacy
 
 | Capability | Status | Description |
