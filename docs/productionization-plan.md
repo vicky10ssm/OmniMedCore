@@ -1,7 +1,7 @@
 # Productionization plan
 
 Last updated: 9 November 2026
-Current product version: `0.37.0`  
+Current product version: `0.37.1`  
 Current schema: `30`
 Current deployment: packaged Windows desktop with SQLCipher, encrypted backups and local Google Drive
 CSV export for supervised pilots; browser build remains development-only

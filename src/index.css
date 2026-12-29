@@ -159,6 +159,14 @@ body {
     display: table-footer-group;
   }
 
+  /* Pathology report: the whole letterhead + patient header lives in the
+     first thead row, so Chromium repeats it on every printed page. Keep that
+     header block together instead of splitting it across pages. */
+  .report-header-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
   .print-area h1,
   .print-area h2,
   .print-area h3,

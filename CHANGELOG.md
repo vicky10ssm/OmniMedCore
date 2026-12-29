@@ -3,6 +3,30 @@
 All notable changes to OmniMed Core are recorded here. This project follows semantic versioning once
 production releases begin.
 
+## [0.37.1] - 2026-12-29
+
+### Fixed
+
+- **Pathology report header now repeats on every printed page.** The complete header — centre
+  letterhead/logo/address/accreditation, Report/Amended Report title, invoice/version/date,
+  patient details and referrer — is now in the first `<thead>` row of the report table, so
+  Chromium repeats it together with the Investigation/Parameter, Result, Unit and Reference
+  range column headings on every A4 page. Pre-printed letterhead mode still hides only the centre
+  identity block; disclaimer and signature print once at the end.
+- Referrer names that already begin with `Dr.` / `Dr ` are no longer prefixed a second time
+  (`Dr. Dr. …` → `Dr. …`) in billing, report headers and referrer option labels.
+
+### Verified
+
+- Print-to-PDF test with a 100-parameter pathology report produced **6 A4 pages**; every page
+  contained the centre name/address, report title, invoice/version/date, patient name, referrer,
+  column headings and results, with the final parameter present.
+- `npm run check`, terminal build, monitor build and Rust tests pass.
+
+### Database
+
+- No schema change. Schema remains **30**.
+
 ## [0.37.0] - 2026-12-26
 
 ### Added

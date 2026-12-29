@@ -170,6 +170,7 @@ Record invoice/payment IDs and totals used for acceptance.
 - [ ] Verification requires all selected results
 - [ ] Amendment requires reason and preserves previous revision
 - [ ] Report print shows accession, authorizer and version
+- [ ] Multi-page pathology report repeats the full header (letterhead, report details, patient details, referrer) and column headings on every page; split check confirms no duplicate “Dr. Dr.” referrer
 - [ ] Login screen contains no default admin password hint
 - [ ] Expenses can be tagged with one or more modules; shared expense shows all selected modules in list/filter/CSV
 - [ ] Every pathology parameter has a non-blank reference interval; sex/age variants are present where applicable

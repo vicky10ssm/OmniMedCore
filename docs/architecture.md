@@ -1,7 +1,7 @@
 # OmniMed Core architecture and local export design
 
 Last updated: 9 November 2026  
-Current product version: `0.37.0`  
+Current product version: `0.37.1`  
 Current schema: `30`
 
 ## 1. Status and scope
@@ -121,6 +121,11 @@ OmniMed Core is a multi-vertical product; a tenant enables only the modules it o
   pathology report entry; the selected id/name/qualification/signature is snapshotted onto
   `report_orders`, so later catalogue edits do not rewrite an issued report. When no pathologist is
   selected the printed report falls back to the verifying user, then the legacy centre profile.
+- Pathology report printing: multi-page reports paginate naturally on A4; the full report header
+  (letterhead/logo/address/accreditation, Report/Amended title, invoice/version/date, patient
+  details, referrer) sits in the first `<thead>` row of the results table so it repeats together
+  with the column headings on every printed page. Pre-printed letterhead mode hides only the centre
+  identity block; disclaimer and signature print once at the end.
 - Starter test catalogue: 187 pathology and 43 X-ray entries seeded additively per tenant at boot;
   custom/renamed/deleted tests are preserved, and new entries require local pricing/reference validation.
 - Reference intervals: 386 pathology parameters are seeded with adult ranges and sex/age variants in the

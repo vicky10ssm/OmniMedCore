@@ -3292,82 +3292,88 @@ function ReportPrint({
         </div>
 
         <div className="print-area bg-white p-8 shadow-xl sm:rounded-b-xl print:shadow-none">
-          <div className="flex items-start justify-between gap-6 border-b border-slate-300 pb-3">
-            <div className={`flex items-start gap-3 ${printLetterheadHideClass(printConfig)}`}>
-              {lab.logo_data && (
-                <img
-                  src={lab.logo_data}
-                  alt=""
-                  className="max-h-16 max-w-28 shrink-0 object-contain"
-                />
-              )}
-              <div>
-                <h1 className="text-lg font-bold uppercase tracking-wide">
-                  {lab.lab_name || "Diagnostic Centre"}
-                </h1>
-                {lab.lab_address && (
-                  <p className="mt-1 whitespace-pre-line text-xs text-slate-600">
-                    {lab.lab_address}
-                  </p>
-                )}
-                <p className="mt-1 text-xs text-slate-600">
-                  {lab.lab_phone && `Phone: ${lab.lab_phone}`}
-                  {lab.lab_gstin && ` · GSTIN: ${lab.lab_gstin}`}
-                </p>
-                {lab.accreditation_number && (
-                  <p className="mt-0.5 text-[10px] text-slate-500">
-                    {lab.accreditation_body || "Accreditation"}: {lab.accreditation_number}
-                    {lab.accreditation_valid_until
-                      ? ` · valid until ${formatDate(new Date(lab.accreditation_valid_until).getTime())}`
-                      : ""}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="ml-auto text-right text-xs text-slate-600">
-              <p className="text-sm font-bold uppercase tracking-widest">
-                {reportVersion > 1 ? "Amended Report" : "Report"}
-              </p>
-              <p className="num mt-0.5 whitespace-nowrap">
-                {[
-                  invoice?.invoice_no,
-                  `Version ${reportVersion}`,
-                  formatDate(
-                    orders[0]?.report_date ??
-                      orders[0]?.reported_at ??
-                      Date.now()
-                  ),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 py-3 text-xs">
-            <div>
-              <p className="font-semibold text-slate-500">Patient</p>
-              <p className="mt-0.5 text-sm font-semibold">{patient?.name}</p>
-              <p className="text-slate-600">
-                {patient?.age != null ? `${patient.age} years` : ""}
-                {patient?.gender ? ` · ${patient.gender}` : ""}
-                {patient?.dob ? ` · DOB ${formatDate(new Date(patient.dob).getTime())}` : ""}
-              </p>
-              {patient?.abha_id && (
-                <p className="num text-[10px] text-slate-500">
-                  ABHA (as recorded): {patient.abha_id}
-                </p>
-              )}
-            </div>
-            <div className="text-right">
-              <p className="font-semibold text-slate-500">Referred by</p>
-              <p className="mt-0.5 text-sm">{referralLabel || "Self / walk-in"}</p>
-            </div>
-          </div>
-
-          <table className="w-full border-t border-slate-300 text-xs">
+          <table className="w-full text-xs">
             <thead>
-              <tr className="border-b border-slate-300 text-left text-[10px] uppercase tracking-wide text-slate-500">
+              <tr className="report-header-row break-inside-avoid">
+                <th
+                  colSpan={4}
+                  className="p-0 text-left align-top font-normal normal-case tracking-normal"
+                >
+                  <div className="flex items-start justify-between gap-6 border-b border-slate-300 pb-3">
+                    <div className={`flex items-start gap-3 ${printLetterheadHideClass(printConfig)}`}>
+                      {lab.logo_data && (
+                        <img
+                          src={lab.logo_data}
+                          alt=""
+                          className="max-h-16 max-w-28 shrink-0 object-contain"
+                        />
+                      )}
+                      <div>
+                        <h1 className="text-lg font-bold uppercase tracking-wide">
+                          {lab.lab_name || "Diagnostic Centre"}
+                        </h1>
+                        {lab.lab_address && (
+                          <p className="mt-1 whitespace-pre-line text-xs text-slate-600">
+                            {lab.lab_address}
+                          </p>
+                        )}
+                        <p className="mt-1 text-xs text-slate-600">
+                          {lab.lab_phone && `Phone: ${lab.lab_phone}`}
+                          {lab.lab_gstin && ` · GSTIN: ${lab.lab_gstin}`}
+                        </p>
+                        {lab.accreditation_number && (
+                          <p className="mt-0.5 text-[10px] text-slate-500">
+                            {lab.accreditation_body || "Accreditation"}: {lab.accreditation_number}
+                            {lab.accreditation_valid_until
+                              ? ` · valid until ${formatDate(new Date(lab.accreditation_valid_until).getTime())}`
+                              : ""}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="ml-auto text-right text-xs text-slate-600">
+                      <p className="text-sm font-bold uppercase tracking-widest">
+                        {reportVersion > 1 ? "Amended Report" : "Report"}
+                      </p>
+                      <p className="num mt-0.5 whitespace-nowrap">
+                        {[
+                          invoice?.invoice_no,
+                          `Version ${reportVersion}`,
+                          formatDate(
+                            orders[0]?.report_date ??
+                              orders[0]?.reported_at ??
+                              Date.now()
+                          ),
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 py-3 text-xs">
+                    <div>
+                      <p className="font-semibold text-slate-500">Patient</p>
+                      <p className="mt-0.5 text-sm font-semibold">{patient?.name}</p>
+                      <p className="text-slate-600">
+                        {patient?.age != null ? `${patient.age} years` : ""}
+                        {patient?.gender ? ` · ${patient.gender}` : ""}
+                        {patient?.dob ? ` · DOB ${formatDate(new Date(patient.dob).getTime())}` : ""}
+                      </p>
+                      {patient?.abha_id && (
+                        <p className="num text-[10px] text-slate-500">
+                          ABHA (as recorded): {patient.abha_id}
+                        </p>
+                      )}
+                    </div>
+                    <div className="text-right">
+                      <p className="font-semibold text-slate-500">Referred by</p>
+                      <p className="mt-0.5 text-sm">{referralLabel || "Self / walk-in"}</p>
+                    </div>
+                  </div>
+                </th>
+              </tr>
+              <tr className="border-y border-slate-300 text-left text-[10px] uppercase tracking-wide text-slate-500">
                 <th className="py-1.5 pr-2">Investigation / Parameter</th>
                 <th className="py-1.5 pr-2">Result</th>
                 <th className="py-1.5 pr-2">Unit</th>
