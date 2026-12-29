@@ -13,6 +13,11 @@ export function normalizeReferrerType(type: string | null | undefined): Referrer
   return "doctor";
 }
 
+function doctorLabel(name: string): string {
+  const trimmed = name.trim();
+  return /^dr\.?\s/i.test(trimmed) ? trimmed : `Dr. ${trimmed}`;
+}
+
 export function referrerLabel(doctor: {
   name: string;
   type?: string | null;
@@ -24,7 +29,7 @@ export function referrerLabel(doctor: {
     case "self":
       return "Self / walk-in";
     default:
-      return `Dr. ${doctor.name}`;
+      return doctorLabel(doctor.name);
   }
 }
 
@@ -39,7 +44,7 @@ export function referrerOptionLabel(doctor: {
     case "self":
       return "Self / walk-in";
     default:
-      return `Dr. ${doctor.name}${
+      return `${doctorLabel(doctor.name)}${
         doctor.specialization ? ` (${doctor.specialization})` : ""
       }`;
   }

@@ -48,7 +48,7 @@ Settings, Radiologists/Pathologists admin catalogues, Compliance or the Expenses
 - Invoice list filters by status, period, search and diagnostic category, including package component categories
 - Multi-test invoices can be printed as one combined report or one report per test; each completed pathology test can also print immediately from its row
 - A4 reports and invoices can independently print with the built-in centre header or on the centre's own pre-printed letterhead with configurable margins
-- Long A4 reports paginate across multiple pages without clipping or dropping parameters
+- Long A4 reports paginate across multiple pages without clipping or dropping parameters; the full pathology report header (letterhead, report details, patient details, referrer and column headings) repeats on every printed page
 - Printed report signatures can be shown or hidden when the pre-printed stationery already carries the signature
 - Test/package catalogue with GST and specimen metadata
 - Broad starter library: 187 pathology tests and 43 X-ray/radiography exams, with editable prices and reference intervals

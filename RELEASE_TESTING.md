@@ -277,6 +277,13 @@ Run after the automated gate passes.
       do not appear in Expenses, and audit events are written.
     - Confirm operator/monitor/post-grace read-only modes cannot edit attendance/payroll and that a
       pre-0.37 licence shows Employees as **Not licensed** until reissued.
+19. **Multi-page pathology report header:** create or open a completed pathology report with enough
+    parameters to span at least 3 A4 pages and print/print-to-PDF it. Confirm every page shows the
+    complete header (centre name/logo/address/accreditation as configured, Report/Amended Report,
+    invoice/version/date, patient details, referrer) plus the Investigation/Parameter, Result, Unit
+    and Reference range column headings; confirm the disclaimer/signature appear only at the end, no
+    parameters are missing, and pre-printed letterhead mode still repeats the non-identity header.
+    Also confirm a doctor saved as “Dr. Name” prints as “Dr. Name”, never “Dr. Dr. Name”.
 
 ### 5.4 Backup verification
 

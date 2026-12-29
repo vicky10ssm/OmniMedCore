@@ -792,6 +792,22 @@ The second deployment exists. `npm run build` makes the terminal (editing) app; 
 - Pre-printed letterhead margins still apply to every page.
 - No schema change.
 
+## Repeated pathology report header on every page - fixed
+
+- The entire pathology report header now lives in the first `<thead>` row of the results table:
+  centre letterhead/logo/address/accreditation, Report/Amended Report title, invoice/version/date,
+  patient details and referrer. Chromium's print table-header-group repeats it, together with the
+  Investigation/Parameter, Result, Unit and Reference range column headings, on every printed page.
+- Pre-printed letterhead mode still hides only the centre identity block; the remaining header and
+  column headings still repeat on every page.
+- The header row is kept together (`break-inside: avoid`); disclaimer and signature remain at the end
+  of the report only.
+- Referrer names already starting with `Dr.`/`Dr ` are no longer prefixed a second time
+  (`Dr. Dr. …` → `Dr. …`) in invoices/reports/options.
+- Verified by printing a 100-parameter report to PDF: 6 A4 pages, with centre name/address, patient
+  name, invoice/version/date, referrer, column headings and results present on all 6 pages.
+- No schema change.
+
 ## Employees, attendance and payroll module - built
 
 - New licensed module `employees`, label **Employees**, section **Staff**, route `/employees`, shown
