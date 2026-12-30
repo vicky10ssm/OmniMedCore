@@ -1,7 +1,7 @@
 # OmniMed Core architecture and local export design
 
 Last updated: 9 November 2026  
-Current product version: `0.37.1`  
+Current product version: `0.38.0`  
 Current schema: `30`
 
 ## 1. Status and scope
@@ -102,8 +102,11 @@ OmniMed Core is a multi-vertical product; a tenant enables only the modules it o
   not exposed or accrued.
 - Administrator dashboard: live tenant-scoped reads over billing, diagnostics, expenses, pharmacy and
   hospital tables. Six tabs (Overview, Billing, Diagnostics, Expenses, Pharmacy, Hospital), 1/7/30/90-day
-  ranges, inline SVG/CSS charts, daily CSV export and A4 print. It adds no schema and no cloud dependency;
-  see [DASHBOARD.md](../DASHBOARD.md).
+  ranges, inline SVG/CSS charts, daily CSV export and A4 print. Diagnostics includes a **Money by
+  diagnostic category** breakdown of Pathology vs X-ray billed/collected for the period: invoice lines
+  and package component tests give each invoice a category weight, billed amounts and payments are
+  allocated with integer-paise residual correction, refunds reduce collected and cancelled invoices are
+  excluded. It adds no schema and no cloud dependency; see [DASHBOARD.md](../DASHBOARD.md).
 - Diagnostics: tests/packages, sample chain, result entry, amendments, pathology report printing, and
   X-ray/radiology reports with clinical history, findings, impression and a configurable disclaimer.
   The routine bench path groups pathology work by sample on the **Bench** page: accept the linked sample,

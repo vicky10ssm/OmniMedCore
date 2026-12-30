@@ -45,6 +45,14 @@ interface DashboardData {
   periodExpenses: number;
   diagnosticsBilled: number;
   diagnosticsCollected: number;
+  diagnosticsRevenue: {
+    pathologyBilled: number;
+    pathologyCollected: number;
+    xrayBilled: number;
+    xrayCollected: number;
+    otherBilled: number;
+    otherCollected: number;
+  };
   pharmacyBilled: number;
   pharmacyBills: number;
   hospitalBilled: number;
@@ -180,6 +188,49 @@ function moneyBars(map: Map<string, number>, limit = 8): BarItem[] {
   return topBars(map, limit);
 }
 
+type RevenueBucket = "pathology" | "xray" | "other";
+type BucketAmounts = Record<RevenueBucket, number>;
+
+function categoryRevenueBucket(category: string): RevenueBucket {
+  const value = category.trim().toLowerCase();
+  if (value.includes("patholog")) return "pathology";
+  if (/x[-\s]?ray|radiology/.test(value)) return "xray";
+  return "other";
+}
+
+function emptyBuckets(): BucketAmounts {
+  return { pathology: 0, xray: 0, other: 0 };
+}
+
+/**
+ * Splits an invoice/payment amount across pathology / X-ray / other buckets
+ * using line-value weights. Rounding residual is assigned to the largest
+ * weight so the allocated parts always add up to the original paise amount.
+ */
+function allocateBuckets(amount: number, weights: BucketAmounts | undefined): BucketAmounts {
+  const result = emptyBuckets();
+  if (!weights) {
+    result.other = amount;
+    return result;
+  }
+  const total = weights.pathology + weights.xray + weights.other;
+  if (total <= 0) {
+    result.other = amount;
+    return result;
+  }
+  const keys: RevenueBucket[] = ["pathology", "xray", "other"];
+  let sum = 0;
+  let largest: RevenueBucket = "other";
+  for (const key of keys) {
+    result[key] = Math.round((amount * weights[key]) / total);
+    sum += result[key];
+    if (weights[key] > weights[largest]) largest = key;
+  }
+  const residual = amount - sum;
+  if (residual !== 0) result[largest] += residual;
+  return result;
+}
+
 export default function Dashboard() {
   const { monitor } = useMonitor();
   const [tab, setTab] = useState<Tab>("overview");
@@ -226,6 +277,7 @@ export default function Dashboard() {
         const [pTenantClause, pTenantParams] = tenantAndOn("p");
         const [iTenantClause, iTenantParams] = tenantAndOn("i");
         const [bTenantClause, bTenantParams] = tenantAndOn("b");
+        const [piTenantClause, piTenantParams] = tenantAndOn("pi");
         const days = buildDays(start, end);
         const byDay = new Map(
           days.map((day) => [
@@ -270,16 +322,24 @@ export default function Dashboard() {
           duesRows,
           recentRows,
           newPatientRows,
+          testCategoryRows,
+          packageCategoryRows,
+          invoiceItemRows,
         ] = await Promise.all([
-          db.all<{ invoice_date: number; total_paise: number }>(
-            `SELECT invoice_date, total_paise
+          db.all<{ id: string; invoice_date: number; total_paise: number }>(
+            `SELECT id, invoice_date, total_paise
              FROM invoices
              WHERE deleted = 0 AND status <> 'cancelled'
                AND invoice_date BETWEEN ? AND ? ${tenantClause}`,
             [start, end, ...tenantParams]
           ),
-          db.all<{ paid_at: number; amount_paise: number; mode: string }>(
-            `SELECT p.paid_at, p.amount_paise, p.mode
+          db.all<{
+            invoice_id: string;
+            paid_at: number;
+            amount_paise: number;
+            mode: string;
+          }>(
+            `SELECT p.invoice_id, p.paid_at, p.amount_paise, p.mode
              FROM payments p
              JOIN invoices i
                ON i.id = p.invoice_id AND i.tenant_id = p.tenant_id
@@ -417,6 +477,40 @@ export default function Dashboard() {
             `SELECT COUNT(*) AS n FROM patients
              WHERE deleted = 0 AND created_at BETWEEN ? AND ? ${tenantClause}`,
             [start, end, ...tenantParams]
+          ),
+          db.all<{ id: string; category: string }>(
+            `SELECT id, category FROM tests WHERE deleted = 0 ${tenantClause}`,
+            tenantParams
+          ),
+          db.all<{ package_id: string; category: string }>(
+            `SELECT pi.package_id, t.category
+             FROM package_items pi
+             JOIN tests t ON t.id = pi.test_id AND t.tenant_id = pi.tenant_id
+             WHERE pi.deleted = 0 ${piTenantClause}`,
+            piTenantParams
+          ),
+          db.all<{
+            invoice_id: string;
+            item_type: string;
+            test_id: string;
+            package_id: string;
+            line_total: number;
+          }>(
+            `SELECT ii.invoice_id, ii.item_type, ii.test_id, ii.package_id,
+                    (ii.taxable_paise + ii.cgst_paise + ii.sgst_paise) AS line_total
+             FROM invoice_items ii
+             JOIN invoices i
+               ON i.id = ii.invoice_id AND i.tenant_id = ii.tenant_id
+             WHERE ii.deleted = 0 AND i.deleted = 0 AND i.status <> 'cancelled'
+               AND (
+                 i.invoice_date BETWEEN ? AND ?
+                 OR EXISTS (
+                   SELECT 1 FROM payments p
+                   WHERE p.invoice_id = i.id AND p.tenant_id = i.tenant_id
+                     AND p.deleted = 0 AND p.paid_at BETWEEN ? AND ?
+                 )
+               ) ${iTenantClause}`,
+            [start, end, start, end, ...iTenantParams]
           ),
         ]);
 
@@ -587,6 +681,70 @@ export default function Dashboard() {
 
         const diagnosticsBilled = sumBy(invoiceRows, (row) => row.total_paise);
         const diagnosticsCollected = sumBy(paymentRows, (row) => row.amount_paise);
+
+        const testBucketById = new Map(
+          testCategoryRows.map((row) => [row.id, categoryRevenueBucket(row.category)])
+        );
+        const packageBuckets = new Map<string, Map<RevenueBucket, number>>();
+        for (const row of packageCategoryRows) {
+          const bucket = categoryRevenueBucket(row.category);
+          const counts =
+            packageBuckets.get(row.package_id) ?? new Map<RevenueBucket, number>();
+          counts.set(bucket, (counts.get(bucket) ?? 0) + 1);
+          packageBuckets.set(row.package_id, counts);
+        }
+        const invoiceWeights = new Map<string, BucketAmounts>();
+        for (const item of invoiceItemRows) {
+          const weights = invoiceWeights.get(item.invoice_id) ?? emptyBuckets();
+          const rawValue = Number(item.line_total) || 0;
+          const weightValue = rawValue > 0 ? rawValue : 1;
+          if (item.item_type === "package" && item.package_id) {
+            const counts = packageBuckets.get(item.package_id);
+            let totalCount = 0;
+            if (counts) {
+              for (const count of counts.values()) totalCount += count;
+            }
+            if (counts && totalCount > 0) {
+              for (const [bucket, count] of counts) {
+                weights[bucket] += (weightValue * count) / totalCount;
+              }
+            } else {
+              weights.other += weightValue;
+            }
+          } else {
+            const bucket = testBucketById.get(item.test_id) ?? "other";
+            weights[bucket] += weightValue;
+          }
+          invoiceWeights.set(item.invoice_id, weights);
+        }
+        const diagnosticsBilledBuckets = emptyBuckets();
+        for (const row of invoiceRows) {
+          const allocated = allocateBuckets(
+            row.total_paise,
+            invoiceWeights.get(row.id)
+          );
+          diagnosticsBilledBuckets.pathology += allocated.pathology;
+          diagnosticsBilledBuckets.xray += allocated.xray;
+          diagnosticsBilledBuckets.other += allocated.other;
+        }
+        const diagnosticsCollectedBuckets = emptyBuckets();
+        for (const row of paymentRows) {
+          const allocated = allocateBuckets(
+            row.amount_paise,
+            invoiceWeights.get(row.invoice_id)
+          );
+          diagnosticsCollectedBuckets.pathology += allocated.pathology;
+          diagnosticsCollectedBuckets.xray += allocated.xray;
+          diagnosticsCollectedBuckets.other += allocated.other;
+        }
+        const diagnosticsRevenue = {
+          pathologyBilled: diagnosticsBilledBuckets.pathology,
+          pathologyCollected: diagnosticsCollectedBuckets.pathology,
+          xrayBilled: diagnosticsBilledBuckets.xray,
+          xrayCollected: diagnosticsCollectedBuckets.xray,
+          otherBilled: diagnosticsBilledBuckets.other,
+          otherCollected: diagnosticsCollectedBuckets.other,
+        };
         const pharmacyBilled = sumBy(pharmacyRows, (row) => row.total_paise);
         const periodBilled = diagnosticsBilled + pharmacyBilled + periodCharges;
         const periodCollected =
@@ -606,6 +764,7 @@ export default function Dashboard() {
           periodExpenses,
           diagnosticsBilled,
           diagnosticsCollected,
+          diagnosticsRevenue,
           pharmacyBilled,
           pharmacyBills: pharmacyRows.length,
           hospitalBilled: periodCharges,
@@ -914,8 +1073,72 @@ function Billing({ data }: { data: DashboardData }) {
 }
 
 function Diagnostics({ data }: { data: DashboardData }) {
+  const revenue = data.diagnosticsRevenue;
+  const revenueRows = [
+    {
+      label: "Pathology",
+      billed: revenue.pathologyBilled,
+      collected: revenue.pathologyCollected,
+    },
+    {
+      label: "X-ray",
+      billed: revenue.xrayBilled,
+      collected: revenue.xrayCollected,
+    },
+    ...(revenue.otherBilled !== 0 || revenue.otherCollected !== 0
+      ? [
+          {
+            label: "Other diagnostic categories",
+            billed: revenue.otherBilled,
+            collected: revenue.otherCollected,
+          },
+        ]
+      : []),
+  ];
   return (
     <div className="space-y-4">
+      <Card className="p-4">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold">Money by diagnostic category</h2>
+            <p className="text-xs text-slate-400">
+              Billed = invoices dated in this period · Collected = payments received in this period
+            </p>
+          </div>
+          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] text-slate-500">
+            {data.rangeLabel}
+          </span>
+        </div>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
+                <th className="py-2 pr-3">Category</th>
+                <th className="py-2 pr-3 text-right">Billed</th>
+                <th className="py-2 text-right">Collected</th>
+              </tr>
+            </thead>
+            <tbody>
+              {revenueRows.map((row) => (
+                <tr key={row.label} className="border-b border-slate-100 last:border-0">
+                  <td className="py-2.5 pr-3 font-medium">{row.label}</td>
+                  <td className="num py-2.5 pr-3 text-right text-slate-600">
+                    {formatINR(row.billed)}
+                  </td>
+                  <td className="num py-2.5 text-right font-semibold text-teal-700">
+                    {formatINR(row.collected)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[11px] text-slate-400">
+          On bills containing both pathology and X-ray tests, money is allocated in proportion to
+          the line value of each category; a package line is split equally across its component
+          tests. Refund entries reduce collected. Cancelled bills are excluded.
+        </p>
+      </Card>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Pending reports" value={String(data.diagnostics.pending)} icon={<Icon name="flask" />} tone="text-amber-700 bg-amber-50" />
         <StatCard label="Completed reports" value={String(data.diagnostics.done)} icon={<Icon name="check" />} tone="text-emerald-700 bg-emerald-50" />

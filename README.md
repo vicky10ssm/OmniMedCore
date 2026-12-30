@@ -71,6 +71,7 @@ Settings, Radiologists/Pathologists admin catalogues, Compliance or the Expenses
   attendance; salary payments are tracked in payroll and are not posted to Expenses
 - Expenses with multi-module attribution (Pathology, X-ray, Pharmacy, Hospital, General/shared), audit evidence and a read-only monitoring build
 - Administrator dashboard with live local Overview, Billing, Diagnostics, Expenses, Pharmacy and Hospital views, preset 1/7/30/90-day and custom date ranges, dependency-free charts, CSV export and print
+- Diagnostics tab includes **Money by diagnostic category**: Pathology vs X-ray billed and collected for the selected period; mixed pathology + X-ray bills are split proportionally by line value, package value is split equally across component tests, refunds reduce collected and cancelled bills are excluded
 - Administrator-only Radiologists and Pathologists catalogues under Diagnostics; both support multiple people with scanned signatures, and the selected person is snapshotted onto the issued report
 - SQLCipher-encrypted desktop database with the key held in Windows Credential Manager
 - Automatic pre-upgrade and pre-migration database backups, plus daily encrypted snapshots with 7/4/12 retention, optional USB/OneDrive copy, manual backup and validated restore

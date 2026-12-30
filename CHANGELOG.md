@@ -3,6 +3,33 @@
 All notable changes to OmniMed Core are recorded here. This project follows semantic versioning once
 production releases begin.
 
+## [0.38.0] - 2026-12-30
+
+### Added
+
+- **Pathology vs X-ray money breakdown** in the administrator dashboard.
+  - **Dashboard → Diagnostics** now shows a **Money by diagnostic category** card with Pathology and
+    X-ray rows and both **Billed** (invoices dated in the selected period) and **Collected** (payments
+    received in the period).
+  - Mixed pathology + X-ray bills allocate money in proportion to line value; package lines split
+    equally across their component tests; rounding residual stays in paise so buckets reconcile with
+    the existing diagnostics totals.
+  - Refund entries reduce the collected amount; cancelled invoices and their payments are excluded.
+  - Other custom diagnostic categories appear in an "Other diagnostic categories" row only when
+    non-zero.
+
+### Verified
+
+- Controlled test data: mixed ₹3,000 pathology + ₹1,000 X-ray bill paid ₹2,000 allocated 75/25;
+  pathology-only and X-ray-only bills; a cancelled X-ray bill excluded; an X-ray bill paid ₹500 then
+  discounted by ₹200 (refund entry −₹200) counted ₹300 collected. Dashboard showed Pathology
+  billed ₹3,500 / collected ₹2,000 and X-ray billed ₹2,100 / collected ₹1,600.
+- `npm run check`, terminal build, monitor build and Rust tests pass.
+
+### Database
+
+- No schema change. Schema remains **30**.
+
 ## [0.37.1] - 2026-12-29
 
 ### Fixed

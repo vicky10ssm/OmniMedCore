@@ -274,6 +274,7 @@ Record accession/sample IDs for both blocked and allowed disposal cases.
 - [ ] Overview collected, billed, dues, expenses and cash-profit values agree with source screens
 - [ ] Billing payment mix, dues ageing and top-test revenue agree with invoices/payments
 - [ ] Diagnostics pending/completed counts, sample status and average TAT agree with reports/samples
+- [ ] Diagnostics → Money by diagnostic category agrees with invoices/payments: Pathology and X-ray billed/collected; mixed bills split proportionally by line value; package lines split across component tests; refunds reduce collected; cancelled bills excluded
 - [ ] Expenses by category/module/vendor agree with the expenses register; shared tags are not split
 - [ ] Pharmacy sales, payment mix, stock value, low-stock and 90-day expiry alerts agree with inventory
 - [ ] Hospital Services page lists/creates/edits/deactivates services for both operator and admin; duplicate codes rejected; audit events written
