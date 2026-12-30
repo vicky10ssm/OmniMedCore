@@ -285,6 +285,14 @@ Run after the automated gate passes.
     parameters are missing, and pre-printed letterhead mode still repeats the non-identity header.
     Also confirm a doctor saved as “Dr. Name” prints as “Dr. Name”, never “Dr. Dr. Name”.
 
+20. **Diagnostic revenue split:** as administrator open Dashboard → Diagnostics. Confirm **Money by
+    diagnostic category** shows Pathology and X-ray Billed (invoices dated in period) and Collected
+    (payments received in period) for the selected range. Verify a mixed Pathology + X-ray invoice
+    splits proportionally by line value, a pathology-only and xray-only invoice land in their own
+    rows, a cancelled invoice is excluded, and a retrospective refund on an x-ray bill reduces X-ray
+    collected. Confirm custom non-pathology/non-X-ray categories appear under Other only when present,
+    and bucket sums reconcile with diagnostics billed/collected.
+
 ### 5.4 Backup verification
 
 1. Confirm the new `pre-upgrade-*.db` file exists in the backup folder after a version-changing launch.

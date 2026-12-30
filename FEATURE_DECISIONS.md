@@ -792,6 +792,23 @@ The second deployment exists. `npm run build` makes the terminal (editing) app; 
 - Pre-printed letterhead margins still apply to every page.
 - No schema change.
 
+## Pathology vs X-ray money breakdown on dashboard - built
+
+- **Dashboard → Diagnostics** now includes a **Money by diagnostic category** card:
+  Pathology and X-ray rows with **Billed** (invoices dated in the selected period) and **Collected**
+  (payments received in the selected period). Other custom diagnostic categories appear as a third
+  "Other diagnostic categories" row only when non-zero.
+- Classification: test/category strings containing "patholog" → Pathology; `X-Ray` / `Radiology`
+  style strings → X-ray; everything else → Other.
+- Mixed-bill allocation: each invoice gets category weights from active line net values
+  (`taxable_paise + cgst_paise + sgst_paise`). A package line's value is split equally across its
+  component tests. Invoice totals/payments (including negative refund rows) are allocated to
+  pathology/xray/other by those weights; rounding residual is assigned to the largest weight so the
+  buckets add up exactly to the bill/payment amount in paise.
+- Cancelled invoices (and their payments) are excluded. Period totals reconcile with the existing
+  diagnostics billed/collected totals (`Σ buckets = diagnosticsBilled / diagnosticsCollected`).
+- No schema change; administrator-only dashboard.
+
 ## Repeated pathology report header on every page - fixed
 
 - The entire pathology report header now lives in the first `<thead>` row of the results table:
